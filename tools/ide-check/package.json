@@ -1,0 +1,8 @@
+{
+  "name": "sonic-lab-debug-check",
+  "displayName": "Sonic Lab debug check",
+  "publisher": "local-lab",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./test.js"
+}

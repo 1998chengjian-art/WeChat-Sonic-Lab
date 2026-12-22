@@ -1,0 +1,7 @@
+# Optional iOS demo, video tools and offline test suite (CPython 3.9–3.12).
+# The local Sonic server installer uses only the Python standard library.
+av==15.1.0
+Pillow==11.3.0
+playwright==1.60.0
+websocket-client==1.9.0
+imageio-ffmpeg==0.6.0

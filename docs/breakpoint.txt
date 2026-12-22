@@ -1,0 +1,12 @@
+> Set breakpoint org.cloud.sonic.agent.tests.handlers.IOSStepHandler:685
+Breakpoint hit: "thread=ios-run-step-task-3-2-[redacted]", org.cloud.sonic.agent.tests.handlers.IOSStepHandler.isExistEle(), line=685 bci=36
+685                IOSElement w = findEle(selector, pathValue);
+ios-run-step-task-3-2-[redacted][1]   [1] org.cloud.sonic.agent.tests.handlers.IOSStepHandler.isExistEle (IOSStepHandler.java:685)
+  [2] org.cloud.sonic.agent.tests.handlers.IOSStepHandler.runStep (IOSStepHandler.java:1,821)
+  [27] org.cloud.sonic.agent.tests.handlers.IOSStepHandler.publicStep (IOSStepHandler.java:1,181)
+  [28] org.cloud.sonic.agent.tests.handlers.IOSStepHandler.runStep (IOSStepHandler.java:1,876)
+  [53] org.cloud.sonic.agent.tests.ios.IOSRunStepThread.run (IOSRunStepThread.java:65)
+selector = "nsPredicate"
+pathValue = "type == 'XCUIElementTypeCell' AND label == '界面与显示'"
+expect = true
+hasEle = false

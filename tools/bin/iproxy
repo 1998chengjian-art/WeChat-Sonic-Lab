@@ -1,0 +1,6 @@
+#!/bin/bash
+base=$(cd "$(dirname "$0")/.." && pwd)
+if [[ "$#" -eq 6 && "$1" == "-u" && "$5" == "-s" ]];then
+ exec "$base/ios/bin/iproxy" -u "$2" -s 127.0.0.1 "$3" "$4"
+fi
+exec "$base/ios/bin/iproxy" "$@"

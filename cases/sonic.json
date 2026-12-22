@@ -1,0 +1,2259 @@
+{
+  "elements": {
+    "我页·设置": [
+      "accessibilityId",
+      "设置"
+    ],
+    "设置页·界面与显示": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeCell' AND label == '界面与显示'"
+    ],
+    "聊天工具栏": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label == '更多' AND visible == 1 AND rect.x > 310 AND rect.y > 320"
+    ],
+    "设置页·账号安全": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeCell' AND label == '账号安全'"
+    ],
+    "设置页·聊天": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeCell' AND label == '聊天'"
+    ],
+    "设置页·朋友权限": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeCell' AND label == '朋友权限'"
+    ],
+    "设置页·通知": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeCell' AND label == '通知'"
+    ],
+    "账号安全·微信密码": [
+      "accessibilityId",
+      "微信密码"
+    ],
+    "通知·系统消息通知": [
+      "accessibilityId",
+      "系统消息通知"
+    ],
+    "聊天·聊天背景": [
+      "accessibilityId",
+      "聊天背景"
+    ],
+    "界面与显示·多语言": [
+      "accessibilityId",
+      "多语言"
+    ],
+    "朋友权限·添加我的方式": [
+      "accessibilityId",
+      "添加我的方式"
+    ],
+    "设置页·个人信息与权限": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeCell' AND label == '个人信息与权限'"
+    ],
+    "个人信息与权限·授权管理": [
+      "accessibilityId",
+      "授权管理"
+    ],
+    "设置页·更多": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeCell' AND label == '更多'"
+    ],
+    "更多·系统权限": [
+      "accessibilityId",
+      "系统权限"
+    ],
+    "设置页·音视频通话": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeCell' AND label == '音视频通话'"
+    ],
+    "音视频通话·使用移动网络改善通话语音质量": [
+      "accessibilityId",
+      "使用移动网络改善通话语音质量"
+    ],
+    "搜索入口": [
+      "accessibilityId",
+      "搜索"
+    ],
+    "联系人搜索框": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeTextView' AND rect.y > 30 AND rect.y < 119 AND visible == 1"
+    ],
+    "表情入口": [
+      "accessibilityId",
+      "表情"
+    ],
+    "相册": [
+      "accessibilityId",
+      "照片"
+    ],
+    "通话入口": [
+      "accessibilityId",
+      "视频通话"
+    ],
+    "拍摄": [
+      "accessibilityId",
+      "拍摄"
+    ],
+    "切换到语音": [
+      "accessibilityId",
+      "语音"
+    ],
+    "语音录制": [
+      "accessibilityId",
+      "按住 说话"
+    ],
+    "文件": [
+      "accessibilityId",
+      "文件"
+    ],
+    "位置": [
+      "accessibilityId",
+      "位置"
+    ],
+    "名片": [
+      "accessibilityId",
+      "个人名片"
+    ],
+    "引用": [
+      "accessibilityId",
+      "引用"
+    ],
+    "转发": [
+      "accessibilityId",
+      "转发"
+    ],
+    "发送": [
+      "accessibilityId",
+      "发送"
+    ],
+    "左上返回": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label == '返回' AND visible == 1 AND rect.x < 76 AND rect.y > 18 AND rect.y < 120"
+    ],
+    "底栏·我": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label == '我' AND visible == 1 AND rect.y > 660"
+    ],
+    "底栏·通讯录": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label == '通讯录' AND visible == 1 AND rect.y > 660"
+    ],
+    "评分·以后再说": [
+      "classChain",
+      "**/XCUIElementTypeAlert[`label CONTAINS '评分' OR label CONTAINS '评价微信'`]/**/XCUIElementTypeButton[`label == '以后再说'`]"
+    ],
+    "搜索页·取消": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label == '取消' AND visible == 1 AND rect.x > 292 AND rect.y > 26 AND rect.y < 110"
+    ],
+    "我页·服务": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeStaticText' AND label == '服务' AND visible == 1"
+    ],
+    "单聊·指定联系人": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeOther' AND label == '{{wxPeer}}' AND rect.y > 18 AND rect.y < 110 AND visible == 1"
+    ],
+    "单聊·输入框": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeTextView' AND rect.y > 320 AND rect.x > 28 AND visible == 1"
+    ],
+    "面板·相册": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label == '照片' AND visible == 1 AND rect.y > 470 AND rect.width < 145"
+    ],
+    "面板·拍摄": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label == '拍摄' AND visible == 1 AND rect.y > 470 AND rect.width < 145"
+    ],
+    "面板·位置": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label == '位置' AND visible == 1 AND rect.y > 470 AND rect.width < 145"
+    ],
+    "面板·通话入口": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label == '视频通话' AND visible == 1 AND rect.y > 470 AND rect.width < 145"
+    ],
+    "输入栏·表情": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label == '表情' AND visible == 1 AND rect.x > 260 AND rect.y > 320"
+    ],
+    "输入栏·语音": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label == '语音' AND visible == 1 AND rect.y > 320 AND rect.x < 80"
+    ],
+    "本轮文字候选": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeOther' AND label BEGINSWITH '我' AND label CONTAINS 'LAB-' AND NOT (label CONTAINS '引用了') AND rect.y > 92 AND visible == 1"
+    ],
+    "通话选择·语音": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label == '语音通话' AND visible == 1 AND rect.y > 450 AND rect.width > 300"
+    ],
+    "通话选择·视频": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label == '视频通话' AND visible == 1 AND rect.y > 450 AND rect.width > 300"
+    ],
+    "长按菜单·引用": [
+      "nsPredicate",
+      "(type == 'XCUIElementTypeButton' OR type == 'XCUIElementTypeMenuItem') AND label == '引用' AND visible == 1"
+    ],
+    "长按菜单·转发": [
+      "nsPredicate",
+      "(type == 'XCUIElementTypeButton' OR type == 'XCUIElementTypeMenuItem') AND label == '转发' AND visible == 1"
+    ],
+    "键盘·发送": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label IN {'发送','send','Send'} AND rect.y > 400 AND rect.x > 260 AND visible == 1 AND enabled == 1"
+    ],
+    "素材预览·发送": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label IN {'发送','发送(1)','发送（1）','发送 (1)'} AND enabled == 1 AND visible == 1 AND rect.y > 450"
+    ],
+    "素材预览·编辑": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeButton' AND label == '编辑' AND visible == 1 AND rect.y > 450"
+    ],
+    "单聊·已发图片": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeOther' AND label BEGINSWITH '我' AND label MATCHES '.*(图片|照片).*' AND visible == 1 AND rect.y > 92"
+    ],
+    "单聊·已发视频": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeOther' AND label BEGINSWITH '我' AND label MATCHES '.*(视频).*' AND visible == 1 AND rect.y > 92"
+    ],
+    "单聊·已发语音记录": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeOther' AND label BEGINSWITH '我' AND label MATCHES '.*(语音通话).*' AND visible == 1 AND rect.y > 92"
+    ],
+    "单聊·已发视频记录": [
+      "nsPredicate",
+      "type == 'XCUIElementTypeOther' AND label BEGINSWITH '我' AND label MATCHES '.*(视频通话).*' AND visible == 1 AND rect.y > 92"
+    ]
+  },
+  "public": {
+    "S · 从我进入设置 / Me to Settings / من أنا إلى الإعدادات": [
+      [
+        "unLock",
+        "",
+        ""
+      ],
+      [
+        "openApp",
+        "",
+        "{{wxBundle}}"
+      ],
+      [
+        "findElementInterval",
+        "1",
+        "180"
+      ],
+      [
+        "click",
+        "",
+        "",
+        "评分·以后再说",
+        {
+          "optional": true
+        }
+      ],
+      [
+        "click",
+        "",
+        "",
+        "左上返回",
+        {
+          "optional": true
+        }
+      ],
+      [
+        "click",
+        "",
+        "",
+        "左上返回",
+        {
+          "optional": true
+        }
+      ],
+      [
+        "click",
+        "",
+        "",
+        "搜索页·取消",
+        {
+          "optional": true
+        }
+      ],
+      [
+        "findElementInterval",
+        "5",
+        "400"
+      ],
+      [
+        "click",
+        "",
+        "",
+        "底栏·我"
+      ],
+      [
+        "isExistEle",
+        "true",
+        "",
+        "我页·设置"
+      ],
+      [
+        "click",
+        "",
+        "",
+        "我页·设置"
+      ],
+      [
+        "isExistEle",
+        "true",
+        "",
+        "设置页·界面与显示"
+      ]
+    ],
+    "M · 按姓名搜索联系人 / Find contact by name / ابحث عن جهة الاتصال بالاسم": [
+      [
+        "unLock",
+        "",
+        ""
+      ],
+      [
+        "openApp",
+        "",
+        "com.tencent.xin"
+      ],
+      [
+        "findElementInterval",
+        "1",
+        "180"
+      ],
+      [
+        "click",
+        "",
+        "",
+        "评分·以后再说",
+        {
+          "optional": true
+        }
+      ],
+      [
+        "click",
+        "",
+        "",
+        "左上返回",
+        {
+          "optional": true
+        }
+      ],
+      [
+        "click",
+        "",
+        "",
+        "左上返回",
+        {
+          "optional": true
+        }
+      ],
+      [
+        "click",
+        "",
+        "",
+        "搜索页·取消",
+        {
+          "optional": true
+        }
+      ],
+      [
+        "findElementInterval",
+        "5",
+        "400"
+      ],
+      [
+        "click",
+        "",
+        "",
+        "底栏·我"
+      ],
+      [
+        "isExistEle",
+        "true",
+        "",
+        "我页·设置"
+      ],
+      [
+        "click",
+        "",
+        "",
+        "底栏·通讯录"
+      ],
+      [
+        "pause",
+        "850",
+        ""
+      ],
+      [
+        "runScript",
+        "# 检查顶部未被通知遮挡，打开搜索 / Guard search header / تحقق من شريط البحث\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import search_bar\nsearch_bar()",
+        "Python"
+      ],
+      [
+        "isExistEle",
+        "true",
+        "",
+        "联系人搜索框"
+      ],
+      [
+        "sendKeys",
+        "{{wxPeer}}",
+        "",
+        "联系人搜索框"
+      ],
+      [
+        "pause",
+        "1100",
+        ""
+      ],
+      [
+        "runScript",
+        "# 核对联系人分组，打开唯一精确匹配 / Open unique match in Contacts / افتح جهة الاتصال المطابقة فقط\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import unique_contact\nunique_contact()",
+        "Python"
+      ],
+      [
+        "isExistEle",
+        "true",
+        "",
+        "单聊·指定联系人"
+      ],
+      [
+        "isExistEle",
+        "true",
+        "",
+        "单聊·输入框"
+      ],
+      [
+        "isExistEle",
+        "true",
+        "",
+        "聊天工具栏"
+      ]
+    ],
+    "N · 复用已核对的单聊 / Reuse verified chat / استخدم المحادثة المتحقق منها": [
+      [
+        "runScript",
+        "# 核对本轮许可和用例顺序 / Validate scope and case order / تحقق من الإذن والترتيب\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('gate')",
+        "Python"
+      ],
+      [
+        "isExistEle",
+        "true",
+        "",
+        "单聊·指定联系人"
+      ],
+      [
+        "isExistEle",
+        "true",
+        "",
+        "单聊·输入框"
+      ],
+      [
+        "isExistEle",
+        "true",
+        "",
+        "聊天工具栏"
+      ],
+      [
+        "runScript",
+        "# 核对双端身份与发送前状态 / Verify peers and baseline / تحقق من الطرفين والحالة السابقة\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('contact')",
+        "Python"
+      ]
+    ],
+    "C · 单聊状态 / Chat checks / تحقق من المحادثة": [
+      [
+        "isExistEle",
+        "true",
+        "",
+        "单聊·指定联系人"
+      ],
+      [
+        "isExistEle",
+        "true",
+        "",
+        "单聊·输入框"
+      ],
+      [
+        "isExistEle",
+        "true",
+        "",
+        "聊天工具栏"
+      ]
+    ]
+  },
+  "suites": [
+    {
+      "name": "01 · 微信设置 | 只读",
+      "cases": [
+        {
+          "name": "S01 · 设置首页 / Settings overview / صفحة الإعدادات",
+          "description": "检查账号、通知、聊天和朋友权限，返回我。 / Check four sections and return to Me. / تحقق من الأقسام الأربعة ثم عد إلى أنا.",
+          "steps": [
+            [
+              "publicStep",
+              "S · 从我进入设置 / Me to Settings / من أنا إلى الإعدادات",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "设置页·账号安全"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "设置页·通知"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "设置页·聊天"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "设置页·朋友权限"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·服务"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·设置"
+            ]
+          ]
+        },
+        {
+          "name": "S02 · 账号安全 / Account security / أمان الحساب",
+          "description": "打开账号安全，检查「微信密码」，返回设置和我。 / Open Account security. Check WeChat password. Return to Settings and Me. / افتح أمان الحساب. تحقق من كلمة مرور ويتشات ثم عد إلى الإعدادات ثم أنا.",
+          "steps": [
+            [
+              "publicStep",
+              "S · 从我进入设置 / Me to Settings / من أنا إلى الإعدادات",
+              ""
+            ],
+            [
+              "click",
+              "",
+              "",
+              "设置页·账号安全"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "账号安全·微信密码"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "设置页·界面与显示"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·服务"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·设置"
+            ]
+          ]
+        },
+        {
+          "name": "S03 · 通知 / Notifications / الإشعارات",
+          "description": "打开通知，检查「系统消息通知」，返回设置和我。 / Open Notifications. Check System alerts. Return to Settings and Me. / افتح الإشعارات. تحقق من إشعارات النظام ثم عد إلى الإعدادات ثم أنا.",
+          "steps": [
+            [
+              "publicStep",
+              "S · 从我进入设置 / Me to Settings / من أنا إلى الإعدادات",
+              ""
+            ],
+            [
+              "click",
+              "",
+              "",
+              "设置页·通知"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "通知·系统消息通知"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "设置页·界面与显示"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·服务"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·设置"
+            ]
+          ]
+        },
+        {
+          "name": "S04 · 聊天 / Chats / الدردشات",
+          "description": "打开聊天，检查「聊天背景」，返回设置和我。 / Open Chats. Check Chat background. Return to Settings and Me. / افتح الدردشات. تحقق من خلفية الدردشة ثم عد إلى الإعدادات ثم أنا.",
+          "steps": [
+            [
+              "publicStep",
+              "S · 从我进入设置 / Me to Settings / من أنا إلى الإعدادات",
+              ""
+            ],
+            [
+              "click",
+              "",
+              "",
+              "设置页·聊天"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "聊天·聊天背景"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "设置页·界面与显示"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·服务"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·设置"
+            ]
+          ]
+        },
+        {
+          "name": "S05 · 界面与显示 / Display / العرض",
+          "description": "打开界面与显示，检查「多语言」，返回设置和我。 / Open Display. Check Language. Return to Settings and Me. / افتح العرض. تحقق من اللغة ثم عد إلى الإعدادات ثم أنا.",
+          "steps": [
+            [
+              "publicStep",
+              "S · 从我进入设置 / Me to Settings / من أنا إلى الإعدادات",
+              ""
+            ],
+            [
+              "click",
+              "",
+              "",
+              "设置页·界面与显示"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "界面与显示·多语言"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "设置页·界面与显示"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·服务"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·设置"
+            ]
+          ]
+        },
+        {
+          "name": "S06 · 朋友权限 / Friend permissions / أذونات الأصدقاء",
+          "description": "打开朋友权限，检查「添加我的方式」，返回设置和我。 / Open Friend permissions. Check Ways to add me. Return to Settings and Me. / افتح أذونات الأصدقاء. تحقق من طرق إضافتي ثم عد إلى الإعدادات ثم أنا.",
+          "steps": [
+            [
+              "publicStep",
+              "S · 从我进入设置 / Me to Settings / من أنا إلى الإعدادات",
+              ""
+            ],
+            [
+              "click",
+              "",
+              "",
+              "设置页·朋友权限"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "朋友权限·添加我的方式"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "设置页·界面与显示"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·服务"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·设置"
+            ]
+          ]
+        },
+        {
+          "name": "S07 · 个人信息与权限 / Personal data / البيانات الشخصية",
+          "description": "打开个人信息与权限，检查「授权管理」，返回设置和我。 / Open Personal data. Check Authorizations. Return to Settings and Me. / افتح البيانات الشخصية. تحقق من إدارة الأذونات ثم عد إلى الإعدادات ثم أنا.",
+          "steps": [
+            [
+              "publicStep",
+              "S · 从我进入设置 / Me to Settings / من أنا إلى الإعدادات",
+              ""
+            ],
+            [
+              "click",
+              "",
+              "",
+              "设置页·个人信息与权限"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "个人信息与权限·授权管理"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "设置页·界面与显示"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·服务"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·设置"
+            ]
+          ]
+        },
+        {
+          "name": "S08 · 更多 / More / المزيد",
+          "description": "打开更多，检查「系统权限」，返回设置和我。 / Open More. Check System permissions. Return to Settings and Me. / افتح المزيد. تحقق من أذونات النظام ثم عد إلى الإعدادات ثم أنا.",
+          "steps": [
+            [
+              "publicStep",
+              "S · 从我进入设置 / Me to Settings / من أنا إلى الإعدادات",
+              ""
+            ],
+            [
+              "click",
+              "",
+              "",
+              "设置页·更多"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "更多·系统权限"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "设置页·界面与显示"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·服务"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·设置"
+            ]
+          ]
+        },
+        {
+          "name": "S09 · 音视频通话 / Audio and video calls / المكالمات الصوتية والمرئية",
+          "description": "打开音视频通话，检查「使用移动网络改善通话语音质量」，返回设置和我。 / Open Audio and video calls. Check Mobile call quality. Return to Settings and Me. / افتح المكالمات الصوتية والمرئية. تحقق من جودة الاتصال عبر البيانات ثم عد إلى الإعدادات ثم أنا.",
+          "steps": [
+            [
+              "publicStep",
+              "S · 从我进入设置 / Me to Settings / من أنا إلى الإعدادات",
+              ""
+            ],
+            [
+              "click",
+              "",
+              "",
+              "设置页·音视频通话"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "音视频通话·使用移动网络改善通话语音质量"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "设置页·界面与显示"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "左上返回"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·服务"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·设置"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 · 微信消息 | 受控实发·待验证",
+      "cases": [
+        {
+          "name": "M01 · 混合文字与表情 / Mixed text and emoji / نص مختلط ورمز تعبيري",
+          "description": "仅发本轮英阿文字和表情。核对双端新气泡类型，回单聊。 / Send this draft once. Check new bubbles on A and B. Return to chat. / أرسل المسودة مرة واحدة. تحقق من النوع على الهاتفين ثم عد للمحادثة.",
+          "steps": [
+            [
+              "runScript",
+              "# 核对本轮许可和用例顺序 / Validate scope and case order / تحقق من الإذن والترتيب\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('gate')",
+              "Python"
+            ],
+            [
+              "publicStep",
+              "M · 按姓名搜索联系人 / Find contact by name / ابحث عن جهة الاتصال بالاسم",
+              ""
+            ],
+            [
+              "runScript",
+              "# 核对双端身份与发送前状态 / Verify peers and baseline / تحقق من الطرفين والحالة السابقة\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('contact')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "pause",
+              "600",
+              ""
+            ],
+            [
+              "sendKeys",
+              "Hello مرحبا 🙂 LAB-{{timestamp}}",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "pause",
+              "1200",
+              ""
+            ],
+            [
+              "findElementInterval",
+              "8",
+              "400"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "键盘·发送"
+            ],
+            [
+              "runScript",
+              "# 仅发本轮英阿文字和表情，B 验收 / Send this draft once. Verify on B / أرسل المسودة مرة واحدة وتحقق على ب\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('text')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "聊天工具栏"
+            ]
+          ]
+        },
+        {
+          "name": "M02 · 贴纸 / Sticker / ملصق",
+          "description": "点指定贴纸一次。核对双端新气泡类型，回单聊。 / Select named sticker. Check new bubbles on A and B. Return to chat. / اختر الملصق المحدد. تحقق من النوع على الهاتفين ثم عد للمحادثة.",
+          "steps": [
+            [
+              "runScript",
+              "# 核对本轮许可和用例顺序 / Validate scope and case order / تحقق من الإذن والترتيب\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('gate')",
+              "Python"
+            ],
+            [
+              "publicStep",
+              "C · 单聊状态 / Chat checks / تحقق من المحادثة",
+              ""
+            ],
+            [
+              "runScript",
+              "# 核对双端身份与发送前状态 / Verify peers and baseline / تحقق من الطرفين والحالة السابقة\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('contact')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "输入栏·表情"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "输入栏·表情"
+            ],
+            [
+              "pause",
+              "550",
+              ""
+            ],
+            [
+              "runScript",
+              "# 点指定贴纸一次，B 验收 / Select named sticker. Verify on B / اختر الملصق المحدد وتحقق على ب\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('sticker')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "聊天工具栏"
+            ]
+          ]
+        },
+        {
+          "name": "M03 · 动图 / GIF / صورة متحركة",
+          "description": "点指定动图一次。核对双端新气泡类型，回单聊。 / Select named GIF. Check new bubbles on A and B. Return to chat. / اختر الصورة المتحركة. تحقق من النوع على الهاتفين ثم عد للمحادثة.",
+          "steps": [
+            [
+              "publicStep",
+              "N · 复用已核对的单聊 / Reuse verified chat / استخدم المحادثة المتحقق منها",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "输入栏·表情"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "输入栏·表情"
+            ],
+            [
+              "pause",
+              "550",
+              ""
+            ],
+            [
+              "runScript",
+              "# 点指定动图一次，B 验收 / Select named GIF. Verify on B / اختر الصورة المتحركة وتحقق على ب\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('gif')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "聊天工具栏"
+            ]
+          ]
+        },
+        {
+          "name": "M04 · 相册图片 / Gallery photo / صورة من الألبوم",
+          "description": "编号及色卡匹配后发一张，核对双端新气泡与空草稿。02 回到我，04、05 留在单聊。 / Send one chart. Check both bubbles and empty drafts. Return to Me in 02, stay in chat in 04 and 05. / أرسل صورة واحدة وتحقق من وصولها. ارجع إلى أنا في 02 وابق في الدردشة في 04 و05.",
+          "steps": [
+            [
+              "publicStep",
+              "N · 复用已核对的单聊 / Reuse verified chat / استخدم المحادثة المتحقق منها",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "本轮文字候选"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "聊天工具栏"
+            ],
+            [
+              "runScript",
+              "# 检查附件页，必要时滑动一次 / Check the tool page and swipe once if needed / تحقق من الصفحة واسحب مرة عند الحاجة\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('panel')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "面板·相册"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "面板·相册"
+            ],
+            [
+              "pause",
+              "650",
+              ""
+            ],
+            [
+              "runScript",
+              "# 核对素材和预览，不发送 / Verify fixture preview before sending / تحقق من المعاينة قبل الإرسال\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('preview_photo')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "素材预览·发送"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "素材预览·编辑"
+            ],
+            [
+              "runScript",
+              "# 确认单一素材并发送，检查 A 和 B 的新气泡与内容 / Send once and verify both new bubbles / أرسل مرة وتحقق من الفقاعتين\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('photo')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "聊天工具栏"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·已发图片"
+            ],
+            [
+              "runScript",
+              "# 02 双机回到我，04、05 保持单聊 / Return to Me in 02, keep the chat in 04 and 05 / ارجع إلى أنا في 02 وابق في الدردشة في 04 و05\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import finish_photo\nfinish_photo()",
+              "Python"
+            ]
+          ]
+        },
+        {
+          "name": "M05 · 相册视频 / Gallery video / فيديو من الألبوم",
+          "description": "选择 3 秒色卡视频并发送。核对双端新气泡类型，回单聊。 / Send the 3 s test clip. Check new bubbles on A and B. Return to chat. / أرسل مقطع الاختبار لثلاث ثوان. تحقق من النوع على الهاتفين ثم عد للمحادثة.",
+          "steps": [
+            [
+              "publicStep",
+              "N · 复用已核对的单聊 / Reuse verified chat / استخدم المحادثة المتحقق منها",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "聊天工具栏"
+            ],
+            [
+              "runScript",
+              "# 检查附件页，必要时滑动一次 / Check the tool page and swipe once if needed / تحقق من الصفحة واسحب مرة عند الحاجة\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('panel')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "面板·相册"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "面板·相册"
+            ],
+            [
+              "pause",
+              "650",
+              ""
+            ],
+            [
+              "runScript",
+              "# 核对素材和预览，不发送 / Verify fixture preview before sending / تحقق من المعاينة قبل الإرسال\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('preview_video')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "素材预览·发送"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "素材预览·编辑"
+            ],
+            [
+              "runScript",
+              "# 确认单一素材并发送，检查 A 和 B 的新气泡与内容 / Send once and verify both new bubbles / أرسل مرة وتحقق من الفقاعتين\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('video')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "聊天工具栏"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·已发视频"
+            ]
+          ]
+        },
+        {
+          "name": "M06 · 相机拍照 / Camera photo / صورة بالكاميرا",
+          "description": "核对权限，拍照并发送。核对双端新气泡类型，回单聊。 / Check permission, capture and send. Check new bubbles on A and B. Return to chat. / تحقق من الإذن والتقط صورة وأرسلها. تحقق من النوع على الهاتفين ثم عد للمحادثة.",
+          "steps": [
+            [
+              "publicStep",
+              "N · 复用已核对的单聊 / Reuse verified chat / استخدم المحادثة المتحقق منها",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "聊天工具栏"
+            ],
+            [
+              "runScript",
+              "# 检查附件页，必要时滑动一次 / Check the tool page and swipe once if needed / تحقق من الصفحة واسحب مرة عند الحاجة\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('panel')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "面板·拍摄"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "面板·拍摄"
+            ],
+            [
+              "pause",
+              "650",
+              ""
+            ],
+            [
+              "runScript",
+              "# 核对权限，拍照并发送，B 验收 / Check permission, capture and send. Verify on B / تحقق من الإذن والتقط صورة وأرسلها وتحقق على ب\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('camera')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "聊天工具栏"
+            ]
+          ]
+        },
+        {
+          "name": "M07 · 语音留言 / Voice message / رسالة صوتية",
+          "description": "核对权限，按住录音后松开。核对双端新气泡类型，回单聊。 / Check permission, hold and release. Check new bubbles on A and B. Return to chat. / تحقق من الإذن واضغط للتسجيل ثم اترك الزر. تحقق من النوع على الهاتفين ثم عد للمحادثة.",
+          "steps": [
+            [
+              "publicStep",
+              "N · 复用已核对的单聊 / Reuse verified chat / استخدم المحادثة المتحقق منها",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "输入栏·语音"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "输入栏·语音"
+            ],
+            [
+              "pause",
+              "600",
+              ""
+            ],
+            [
+              "runScript",
+              "# 核对权限，按住录音后松开，B 验收 / Check permission, hold and release. Verify on B / تحقق من الإذن واضغط للتسجيل ثم اترك الزر وتحقق على ب\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('voice')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "聊天工具栏"
+            ]
+          ]
+        },
+        {
+          "name": "M08 · 发送文件 / Document / مستند",
+          "description": "翻页查找文件，仅发 wx-lab.txt。核对双端新气泡类型，回单聊。 / Find Files and send wx-lab.txt. Check new bubbles on A and B. Return to chat. / ابحث عن الملف وأرسل wx-lab.txt. تحقق من النوع على الهاتفين ثم عد للمحادثة.",
+          "steps": [
+            [
+              "publicStep",
+              "N · 复用已核对的单聊 / Reuse verified chat / استخدم المحادثة المتحقق منها",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "聊天工具栏"
+            ],
+            [
+              "runScript",
+              "# 检查附件页，必要时滑动一次 / Check the tool page and swipe once if needed / تحقق من الصفحة واسحب مرة عند الحاجة\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('panel')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "文件"
+            ],
+            [
+              "runScript",
+              "# 翻页查找文件，仅发 wx-lab.txt，B 验收 / Find Files and send wx-lab.txt. Verify on B / ابحث عن الملف وأرسل wx-lab.txt وتحقق على ب\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('file')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "聊天工具栏"
+            ]
+          ]
+        },
+        {
+          "name": "M09 · 公共地点 / Public place / مكان عام",
+          "description": "仅发约定地标。核对双端新气泡类型，回单聊。 / Send only the agreed landmark. Check new bubbles on A and B. Return to chat. / أرسل المكان المتفق عليه فقط. تحقق من النوع على الهاتفين ثم عد للمحادثة.",
+          "steps": [
+            [
+              "publicStep",
+              "N · 复用已核对的单聊 / Reuse verified chat / استخدم المحادثة المتحقق منها",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "聊天工具栏"
+            ],
+            [
+              "runScript",
+              "# 检查附件页，必要时滑动一次 / Check the tool page and swipe once if needed / تحقق من الصفحة واسحب مرة عند الحاجة\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('panel')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "面板·位置"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "面板·位置"
+            ],
+            [
+              "pause",
+              "520",
+              ""
+            ],
+            [
+              "runScript",
+              "# 仅发约定地标，B 验收 / Send only the agreed landmark. Verify on B / أرسل المكان المتفق عليه فقط وتحقق على ب\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('location')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "聊天工具栏"
+            ]
+          ]
+        },
+        {
+          "name": "M10 · 测试名片 / Contact card / بطاقة اتصال",
+          "description": "翻页查找名片，仅选测试联系人。核对双端新气泡类型，回单聊。 / Find and send the test card. Check new bubbles on A and B. Return to chat. / اختر بطاقة الاختبار وأرسلها. تحقق من النوع على الهاتفين ثم عد للمحادثة.",
+          "steps": [
+            [
+              "publicStep",
+              "N · 复用已核对的单聊 / Reuse verified chat / استخدم المحادثة المتحقق منها",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "聊天工具栏"
+            ],
+            [
+              "runScript",
+              "# 检查附件页，必要时滑动一次 / Check the tool page and swipe once if needed / تحقق من الصفحة واسحب مرة عند الحاجة\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('panel')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "名片"
+            ],
+            [
+              "runScript",
+              "# 翻页查找名片，仅选测试联系人，B 验收 / Find and send the test card. Verify on B / اختر بطاقة الاختبار وأرسلها وتحقق على ب\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('card')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "聊天工具栏"
+            ]
+          ]
+        },
+        {
+          "name": "M11 · 引用回复 / Reply / رد مقتبس",
+          "description": "定位本轮文字，长按引用并回复。核对双端新气泡类型，回单聊。 / Quote this run’s text and reply. Check new bubbles on A and B. Return to chat. / اقتبس نص الجولة وأجب عنه. تحقق من النوع على الهاتفين ثم عد للمحادثة.",
+          "steps": [
+            [
+              "publicStep",
+              "N · 复用已核对的单聊 / Reuse verified chat / استخدم المحادثة المتحقق منها",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "runScript",
+              "# 长按本轮文字 / Hold this run’s text / اضغط مطولا على نص الجولة\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('source_reply')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "长按菜单·引用"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "长按菜单·引用"
+            ],
+            [
+              "pause",
+              "620",
+              ""
+            ],
+            [
+              "runScript",
+              "# 核对引用内容，发送一次并在 B 验收 / Verify quote and delivery / تحقق من الاقتباس والتسليم\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('reply')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "聊天工具栏"
+            ]
+          ]
+        },
+        {
+          "name": "M12 · 同一联系人转发 / Forward to same peer / إعادة التوجيه لنفس الشخص",
+          "description": "只转发本轮回复给同一人。核对双端新气泡类型，回单聊。 / Forward this reply to the same peer. Check new bubbles on A and B. Return to chat. / أعد توجيه الرد إلى الشخص نفسه. تحقق من النوع على الهاتفين ثم عد للمحادثة.",
+          "steps": [
+            [
+              "publicStep",
+              "N · 复用已核对的单聊 / Reuse verified chat / استخدم المحادثة المتحقق منها",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "runScript",
+              "# 长按本轮引用回复 / Hold this run’s reply / اضغط مطولا على رد الجولة\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('source_forward')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "长按菜单·转发"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "长按菜单·转发"
+            ],
+            [
+              "pause",
+              "620",
+              ""
+            ],
+            [
+              "runScript",
+              "# 只转给同一联系人并在 B 验收 / Check same peer and delivery / تحقق من المستلم والتسليم\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import message\nmessage('forward')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "聊天工具栏"
+            ]
+          ]
+        }
+      ],
+      "caseOrder": [
+        "M01",
+        "M02",
+        "M03",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M04"
+      ]
+    },
+    {
+      "name": "03 · 双机核对 | 已有文字与消息入口",
+      "cases": [
+        {
+          "name": "P01 · 双机只读复核 / Read-only pair check / تحقق للقراءة فقط",
+          "description": "查找同一条已有消息，核对六个入口，双机返回我。不发送。 / Check one previous receipt and six controls. Restore Me on both phones. No send. / تحقق من رسالة سابقة وستة خيارات ثم عد إلى أنا على الهاتفين دون إرسال.",
+          "steps": [
+            [
+              "runScript",
+              "# 确认复核上下文 / Verify review context / تحقق من سياق المراجعة\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import start_receipt\nstart_receipt()",
+              "Python"
+            ],
+            [
+              "publicStep",
+              "M · 按姓名搜索联系人 / Find contact by name / ابحث عن جهة الاتصال بالاسم",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "runScript",
+              "# B 搜索 A，两机核对同一历史编号 / B finds A. Match prior receipt / ابحث عن المرسل وتحقق من الرسالة السابقة\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import check_receipt\ncheck_receipt()",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "输入栏·语音"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "输入栏·表情"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "聊天工具栏"
+            ],
+            [
+              "pause",
+              "550",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "面板·相册"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "面板·拍摄"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "面板·位置"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "面板·通话入口"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "聊天工具栏"
+            ],
+            [
+              "pause",
+              "500",
+              ""
+            ],
+            [
+              "isExistEle",
+              "false",
+              "",
+              "面板·通话入口"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "runScript",
+              "# 从已核对的单聊返回，两机回到我 / Restore both Me tabs / العودة إلى تبويب أنا على الهاتفين\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import restore_pair\nrestore_pair()",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·服务"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "我页·设置"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 · 双机实测 | 文字 → 图片 → 语音 → 视频",
+      "cases": [
+        {
+          "name": "L01 · 语音通话与自动接听 / Voice call and auto-answer / مكالمة صوتية ورد تلقائي",
+          "description": "A 拨号，B 核对来电人、类型和接听键。接通满 15 秒由 A 挂断，核对两份记录。 / B checks caller and type. A ends the connected call after 15 s. Check both records. / يتحقق المستلم من المتصل والنوع. ينهي المرسل المكالمة بعد 15 ثانية من الاتصال. تحقق من السجلين.",
+          "steps": [
+            [
+              "runScript",
+              "# 核对双端和前序送达 / Verify earlier delivery / تحقق من التسليم السابق\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import call_case\ncall_case('voice', 'gate')",
+              "Python"
+            ],
+            [
+              "publicStep",
+              "C · 单聊状态 / Chat checks / تحقق من المحادثة",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "本轮文字候选"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·已发图片"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "聊天工具栏"
+            ],
+            [
+              "pause",
+              "650",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "面板·通话入口"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "面板·通话入口"
+            ],
+            [
+              "pause",
+              "650",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "通话选择·语音"
+            ],
+            [
+              "runScript",
+              "# B 核对并接听，A 接通满 15 秒挂断 / B answers and A hangs up at 15 s / يرد المستلم وينهي المرسل بعد 15 ثانية\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import call_case\ncall_case('voice', 'dial')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·已发语音记录"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "聊天工具栏"
+            ],
+            [
+              "runScript",
+              "# 校验双方通话时长和挂断端 / Verify both durations and who ended the call / تحقق من المدتين والطرف الذي أنهى الاتصال\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import call_case\ncall_case('voice', 'check')",
+              "Python"
+            ]
+          ]
+        },
+        {
+          "name": "L02 · 视频通话与自动接听 / Video call and auto-answer / مكالمة مرئية ورد تلقائي",
+          "description": "A 拨号，B 核对来电人、类型和接听键。接通满 15 秒由 A 挂断，核对两份记录。 / B checks caller and type. A ends the connected call after 15 s. Check both records. / يتحقق المستلم من المتصل والنوع. ينهي المرسل المكالمة بعد 15 ثانية من الاتصال. تحقق من السجلين.",
+          "steps": [
+            [
+              "runScript",
+              "# 核对双端和前序送达 / Verify earlier delivery / تحقق من التسليم السابق\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import call_case\ncall_case('video', 'gate')",
+              "Python"
+            ],
+            [
+              "publicStep",
+              "C · 单聊状态 / Chat checks / تحقق من المحادثة",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "本轮文字候选"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·已发图片"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "聊天工具栏"
+            ],
+            [
+              "pause",
+              "650",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "面板·通话入口"
+            ],
+            [
+              "click",
+              "",
+              "",
+              "面板·通话入口"
+            ],
+            [
+              "pause",
+              "650",
+              ""
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "通话选择·视频"
+            ],
+            [
+              "runScript",
+              "# B 核对并接听，A 接通满 15 秒挂断 / B answers and A hangs up at 15 s / يرد المستلم وينهي المرسل بعد 15 ثانية\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import call_case\ncall_case('video', 'dial')",
+              "Python"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·指定联系人"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·已发视频记录"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "单聊·输入框"
+            ],
+            [
+              "isExistEle",
+              "true",
+              "",
+              "聊天工具栏"
+            ],
+            [
+              "runScript",
+              "# 校验双方通话时长和挂断端 / Verify both durations and who ended the call / تحقق من المدتين والطرف الذي أنهى الاتصال\nimport sys, os\nsys.path.insert(0, os.getcwd())\nfrom wx_pair import call_case\ncall_case('video', 'check')",
+              "Python"
+            ]
+          ]
+        }
+      ],
+      "previousName": "04 · 实发实拨 | 文字、语音、视频 · 需本机确认",
+      "caseOrder": [
+        "M01",
+        "M04",
+        "L01",
+        "L02"
+      ]
+    },
+    {
+      "name": "05 · 双机全流程 | 12 类消息 → 语音 → 视频 → 双机复核 · 15 条",
+      "caseOrder": [
+        "M01",
+        "M02",
+        "M03",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M04",
+        "L01",
+        "L02",
+        "P01"
+      ],
+      "cases": []
+    }
+  ],
+  "elementNames": {
+    "左上返回": "左上返回 / Back / رجوع",
+    "底栏·我": "底栏·我 / Me tab / تبويب أنا",
+    "底栏·通讯录": "底栏·通讯录 / Contacts tab / جهات الاتصال",
+    "评分·以后再说": "评分·以后再说 / Rating · Not now / التقييم · لاحقا",
+    "搜索页·取消": "搜索页·取消 / Cancel search / إلغاء البحث",
+    "我页·设置": "我页·设置 / Me · Settings / أنا · الإعدادات",
+    "我页·服务": "我页·服务 / Me · Services / أنا · الخدمات",
+    "设置页·账号安全": "设置页·账号安全 / Account security / أمان الحساب",
+    "账号安全·微信密码": "账号安全·微信密码 / WeChat password / كلمة مرور ويتشات",
+    "设置页·通知": "设置页·通知 / Notifications / الإشعارات",
+    "通知·系统消息通知": "通知·系统消息通知 / System alerts / إشعارات النظام",
+    "设置页·聊天": "设置页·聊天 / Chats / الدردشات",
+    "聊天·聊天背景": "聊天·聊天背景 / Chat background / خلفية الدردشة",
+    "设置页·界面与显示": "设置页·界面与显示 / Display / العرض",
+    "界面与显示·多语言": "界面与显示·多语言 / Language / اللغة",
+    "设置页·朋友权限": "设置页·朋友权限 / Friend permissions / أذونات الأصدقاء",
+    "朋友权限·添加我的方式": "朋友权限·添加我的方式 / Ways to add me / طرق إضافتي",
+    "设置页·个人信息与权限": "设置页·个人信息与权限 / Personal data / البيانات الشخصية",
+    "个人信息与权限·授权管理": "个人信息与权限·授权管理 / Authorizations / إدارة الأذونات",
+    "设置页·更多": "设置页·更多 / More / المزيد",
+    "更多·系统权限": "更多·系统权限 / System permissions / أذونات النظام",
+    "设置页·音视频通话": "设置页·音视频通话 / Audio and video calls / المكالمات الصوتية والمرئية",
+    "音视频通话·使用移动网络改善通话语音质量": "音视频通话·使用移动网络改善通话语音质量 / Mobile call quality / جودة الاتصال عبر البيانات",
+    "表情入口": "表情入口 / Emoji / الرموز التعبيرية",
+    "相册": "相册 / Gallery / الألبوم",
+    "通话入口": "通话入口 / Call options / خيارات المكالمة",
+    "拍摄": "拍摄 / Camera / الكاميرا",
+    "切换到语音": "切换到语音 / Voice mode / وضع الصوت",
+    "语音录制": "语音录制 / Hold to talk / اضغط للتحدث",
+    "文件": "文件 / File / ملف",
+    "位置": "位置 / Location / الموقع",
+    "名片": "名片 / Contact card / بطاقة جهة اتصال",
+    "引用": "引用 / Quote / اقتباس",
+    "转发": "转发 / Forward / إعادة التوجيه",
+    "发送": "发送 / Send / إرسال",
+    "搜索入口": "搜索入口 / Search / بحث",
+    "联系人搜索框": "联系人搜索框 / Search field / حقل البحث",
+    "聊天工具栏": "聊天工具栏 / More tools / المزيد",
+    "单聊·指定联系人": "单聊·指定联系人 / Chat header / عنوان المحادثة",
+    "单聊·输入框": "单聊·输入框 / Chat input / حقل الرسالة",
+    "面板·相册": "面板·相册 / Gallery / الألبوم",
+    "面板·拍摄": "面板·拍摄 / Camera / الكاميرا",
+    "面板·位置": "面板·位置 / Location / الموقع",
+    "面板·通话入口": "面板·通话入口 / Calls / المكالمات",
+    "输入栏·表情": "输入栏·表情 / Emoji panel / لوحة الرموز",
+    "输入栏·语音": "输入栏·语音 / Switch to voice / التبديل إلى الصوت",
+    "本轮文字候选": "本轮文字候选 / Outgoing test text / نص الاختبار المرسل",
+    "通话选择·语音": "通话选择·语音 / Voice call / مكالمة صوتية",
+    "通话选择·视频": "通话选择·视频 / Video call / مكالمة مرئية",
+    "长按菜单·引用": "长按菜单·引用 / Quote / اقتباس",
+    "长按菜单·转发": "长按菜单·转发 / Forward / إعادة التوجيه",
+    "键盘·发送": "键盘·发送 / Keyboard Send / إرسال من لوحة المفاتيح",
+    "素材预览·发送": "素材预览·发送 / Preview send button / إرسال المعاينة",
+    "素材预览·编辑": "素材预览·编辑 / Preview editor / تحرير المعاينة",
+    "单聊·已发图片": "单聊·已发图片 / Outgoing photo / الصورة المرسلة",
+    "单聊·已发视频": "单聊·已发视频 / Outgoing video / الفيديو المرسل",
+    "单聊·已发语音记录": "单聊·已发语音记录 / Outgoing voice log / سجل المكالمة الصوتية",
+    "单聊·已发视频记录": "单聊·已发视频记录 / Outgoing video log / سجل المكالمة المرئية"
+  },
+  "publicAliases": {
+    "S · 从我进入设置 / Me to Settings / من أنا إلى الإعدادات": "S · 打开微信并进入设置",
+    "M · 按姓名搜索联系人 / Find contact by name / ابحث عن جهة الاتصال بالاسم": "M · 检查授权并按姓名打开唯一单聊"
+  },
+  "params": {
+    "wxBundle": "com.tencent.xin"
+  }
+}

@@ -1,0 +1,14 @@
+D01  label=通知
+2 连接 WebDriverAgent 成功
+3 公共步骤「S · 打开微信并进入设置」开始执行
+2 打开应用
+1 Script stdout
+1 Script exit
+2 Run Custom Scripts
+2 判断控件 设置页·界面与显示 是否存在
+3 公共步骤「S · 打开微信并进入设置」执行完毕
+2 判断控件 D01·通知定位练习 是否存在
+1 Script stdout
+1 Script exit
+2 Run Custom Scripts
+Final status 1

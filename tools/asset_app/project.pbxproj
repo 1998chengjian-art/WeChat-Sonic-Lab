@@ -1,0 +1,104 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {};
+    objectVersion = 56;
+    objects = {
+        201000000000000000000001 = {
+            isa = PBXProject;
+            buildConfigurationList = 201000000000000000000002;
+            compatibilityVersion = "Xcode 14.0";
+            developmentRegion = en;
+            hasScannedForEncodings = 0;
+            knownRegions = (en, Base);
+            mainGroup = 201000000000000000000003;
+            productRefGroup = 201000000000000000000004;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (201000000000000000000005);
+        };
+        201000000000000000000002 = {
+            isa = XCConfigurationList;
+            buildConfigurations = (201000000000000000000006);
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Debug;
+        };
+        201000000000000000000003 = {
+            isa = PBXGroup;
+            children = (201000000000000000000007, 201000000000000000000008, 201000000000000000000004);
+            sourceTree = "<group>";
+        };
+        201000000000000000000004 = {
+            isa = PBXGroup;
+            children = (201000000000000000000009);
+            name = Products;
+            sourceTree = "<group>";
+        };
+        201000000000000000000005 = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = 201000000000000000000010;
+            buildPhases = (201000000000000000000011, 201000000000000000000012, 201000000000000000000013);
+            buildRules = ();
+            dependencies = ();
+            name = WXLabAssets;
+            productName = WXLabAssets;
+            productReference = 201000000000000000000009;
+            productType = "com.apple.product-type.application";
+        };
+        201000000000000000000006 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                SDKROOT = iphoneos;
+                IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+                SWIFT_VERSION = 5.0;
+                CLANG_ENABLE_MODULES = YES;
+            };
+            name = Debug;
+        };
+        201000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Importer.swift; sourceTree = "<group>"; };
+        201000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = folder; path = fixtures; sourceTree = "<group>"; };
+        201000000000000000000009 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WXLabAssets.app; sourceTree = BUILT_PRODUCTS_DIR; };
+        201000000000000000000010 = {
+            isa = XCConfigurationList;
+            buildConfigurations = (201000000000000000000014);
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Debug;
+        };
+        201000000000000000000011 = {
+            isa = PBXSourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (201000000000000000000015);
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        201000000000000000000012 = {
+            isa = PBXFrameworksBuildPhase;
+            buildActionMask = 2147483647;
+            files = ();
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        201000000000000000000013 = {
+            isa = PBXResourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (201000000000000000000016);
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        201000000000000000000014 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGN_STYLE = Automatic;
+                GENERATE_INFOPLIST_FILE = NO;
+                INFOPLIST_FILE = Info.plist;
+                PRODUCT_BUNDLE_IDENTIFIER = org.soniclab.wxassets;
+                PRODUCT_NAME = WXLabAssets;
+                CURRENT_PROJECT_VERSION = 1;
+                MARKETING_VERSION = 1.0;
+                TARGETED_DEVICE_FAMILY = 1;
+                SUPPORTED_PLATFORMS = iphoneos;
+            };
+            name = Debug;
+        };
+        201000000000000000000015 = {isa = PBXBuildFile; fileRef = 201000000000000000000007; };
+        201000000000000000000016 = {isa = PBXBuildFile; fileRef = 201000000000000000000008; };
+    };
+    rootObject = 201000000000000000000001;
+}

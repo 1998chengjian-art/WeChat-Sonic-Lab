@@ -1,0 +1,10 @@
+#!/bin/bash
+base=$(cd "$(dirname "$0")/.." && pwd)
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+if [[ "$1" == -project && "$2" == "$base/../src/sonic-ios-wda/WebDriverAgent.xcodeproj" || "$1" == -project && "$2" == "${base%/*}/src/sonic-ios-wda/WebDriverAgent.xcodeproj" ]];then
+ if [[ "${!#}" == test ]] && [[ -f "$base/pids/test-wda" ]] && kill -0 "$(cat "$base/pids/test-wda")" 2>/dev/null;then
+  exec /usr/bin/python3 "$base/../submission/tools/wda_session.py" bridge "$@"
+ fi
+ exec /usr/bin/xcodebuild -derivedDataPath "$base/derived" -allowProvisioningUpdates "$@" COMPILER_INDEX_STORE_ENABLE=NO RUN_CLANG_STATIC_ANALYZER=NO
+fi
+exec /usr/bin/xcodebuild "$@"
