@@ -708,14 +708,13 @@ class _UI:
         """
         from sticker_match import screen
         p=self.p
-        require_clear(p)
-        p.chat()
-        demand(p.role=='A' and not value(p),'请本人检查输入框。')
+        demand(p.role=='A','请本人检查输入框。')
         def position():
             require_clear(p)
             p.chat()
-            demand(not value(p),'输入内容已变化。')
-            edge=p.field()['rect']['y']
+            field=p.field()
+            demand(not value(p,field),'输入内容已变化。')
+            edge=field['rect']['y']
             if edge>p.h*.76:return None
             demand(edge>p.h*.43,'输入栏位置不明确。')
             rows=p.find("type == 'XCUIElementTypeOther' AND (label BEGINSWITH '我,' OR "
@@ -724,25 +723,39 @@ class _UI:
             demand(rows,'没有可核对的新发出气泡。')
             r=max((e['rect'] for e in rows),key=lambda q:q['y'])
             return edge,r['y'],r['height']
-        # Only dismiss after the keyboard and outgoing row have stopped moving.
-        # No second tap, even if the USB response is delayed.
+        # A late WDA snapshot invalidates BOTH samples. Repeat only reads, and
+        # reacquire the chat, draft, geometry and clear margin before tapping.
+        recovered=False
         for _ in range(3):
-            pos=position()
-            if pos is None:return
-            edge,top,height=pos
-            first=screen(p)
-            time.sleep(.16)
-            if pos!=position():continue
-            y=int(top+height*.5)
-            demand(185<y<edge-25,'气泡未完整显示。')
-            x=clear_margin(first,screen(p),y)
+            try:
+                pos=position()
+                if pos is None:return
+                edge,top,height=pos
+                first=screen(p)
+                time.sleep(.16)
+                if pos!=position():continue
+                y=int(top+height*.5)
+                demand(185<y<edge-25,'气泡未完整显示。')
+                x=clear_margin(first,screen(p),y)
+            except DriverUnavailable as exc:
+                if recovered or not exc.transient:raise
+                recovered=True
+                print('收起键盘前读取超时，重新核对单聊与空白区域。未重发。',flush=True)
+                time.sleep(.45)
+                continue
             break
         else:
             raise RuntimeError('聊天布局仍在变化，不收起键盘。')
+        # Never retry the tap, even on a timeout or a lost response.
         p.req('/wda/tap',{'x':x,'y':y})
         for delay in (.4,.35,.55,.8):
             time.sleep(delay)
-            if position() is None:return
+            try:
+                if position() is None:return
+            except DriverUnavailable as exc:
+                if recovered or not exc.transient:raise
+                recovered=True
+                print('已点击收起键盘，仅复查输入栏，不再点击。',flush=True)
         raise RuntimeError('输入面板未收起，停止。')
 
     def finish(self, action):

@@ -6,12 +6,16 @@ canvas{display:block;width:100%;height:100%}footer{margin-top:19px;border-top:1p
 #elapsed{font:500 20px Menlo;color:#a8bdd1;font-variant-numeric:tabular-nums}#spot{position:absolute;border:4px solid #10af9d;background:#5ef0c455;width:55px;height:55px;transform:translate(-50%,-50%);border-radius:99px;pointer-events:none;display:none}
 footer{position:absolute;left:36px;top:838px;width:1032px;z-index:5;height:134px;margin:0;padding:17px 24px;display:grid;grid-template-columns:1fr 100px;gap:6px;border-radius:0 0 15px 15px;background:#163447;border:1px solid #335264}
 #en{grid-row:2;grid-column:1/3;line-height:1.35;font-size:20px}#elapsed{grid-column:2;grid-row:1;text-align:right}
+/* Scroll only the native report, never the two device labels or the board. */
+html,body{height:100%;overflow:clip}
+main{position:fixed;left:0;top:0}
+.delay{font-size:15px;color:#ffca86;font-variant-numeric:tabular-nums}
 </style>
 <main><header><div class="line"><b class="tag">SONIC / iOS</b><h1 id="heading">双机实录</h1></div><div class="note">USB 真机画面　·　真机原屏　·　无声录制</div></header>
 <div class="row"><section><div class="title"><span>控制端　·　Sonic</span><small id="rid">Web → Agent → WebDriverAgent</small></div>
 <div class="web"><iframe id="app" src="/Home/1/TestSuites"></iframe><div id="spot"></div></div></section>
-<section><div class="title"><div class="line"><span class="id">A</span>发送端</div><small>iPhone 15 Pro</small></div><div class="phone"><canvas id="A" width="384" height="832"></canvas></div></section>
-<section><div class="title"><div class="line"><span class="id alt">B</span>接收端</div><small>iPhone 12 Pro</small></div><div class="phone"><canvas id="B" width="384" height="832"></canvas></div></section></div>
+<section><div class="title"><div class="line"><span class="id">A</span>发送端</div><span class="delay" id="lagA"></span><small>iPhone 15 Pro</small></div><div class="phone"><canvas id="A" width="384" height="832"></canvas></div></section>
+<section><div class="title"><div class="line"><span class="id alt">B</span>接收端</div><span class="delay" id="lagB"></span><small>iPhone 12 Pro</small></div><div class="phone"><canvas id="B" width="384" height="832"></canvas></div></section></div>
 <footer><span id="stage">连接设备</span><span id="en">Checking the two live device streams.</span><time id="elapsed">00:00</time></footer></main>
 <script>
 const $=id=>document.getElementById(id)
@@ -37,16 +41,48 @@ function paint(role,im,mask){
  }else{crop(0,1)}
 }
 let ticks={A:0,B:0}
+const health={A:{},B:{}}
+window.feedGaps=()=>['A','B'].map(r=>{
+ const h=health[r]
+ return h.last===undefined?null:Math.round(Math.max(h.max||0,performance.now()-h.last))
+})
 for(let role of ['A','B']){
+ const h=health[role], badge=$('lag'+role)
+ let blank=false
+ // If a single read fails, keep the last real image and disclose its age.
+ // A missing or repeated frame can never advance the recording counters.
+ function watch(){
+   const age=h.last===undefined?Infinity:performance.now()-h.last
+   const offline=age>=8000
+   if(offline&&!blank){paint(role,null,[]);blank=true}
+   badge.textContent=offline?'':age>=1600?'上一帧 · '+Math.floor(age/1000)+' 秒':''
+ }
+ setInterval(watch,250)
+ watch()
  async function frame(){
+  const controller=new AbortController()
+  const deadline=setTimeout(()=>controller.abort(),2500)
   try{
-   const r=await fetch('/__lab_feed/'+role,{cache:'no-store'})
+   const r=await fetch('/__lab_feed/'+role,{cache:'no-store',signal:controller.signal})
    if(!r.ok)throw Error('offline')
-   const mask=JSON.parse(r.headers.get('x-zone'))
-   let im=await createImageBitmap(await r.blob())
-   paint(role,im,mask);im.close();ticks[role]++
-  }catch{paint(role,null,['private'])}
-  setTimeout(frame,185)
+   const id=r.headers.get('x-frame')
+   if(!id||!/^\d+$/.test(id)||Number(id)<=Number(h.id||0))return
+   const zone=r.headers.get('x-zone')
+   const mask=zone?JSON.parse(zone):[]
+   const im=await createImageBitmap(await r.blob())
+   try{
+     if(controller.signal.aborted)return
+     paint(role,im,mask)
+   }finally{im.close()}
+   const t=performance.now()
+   if(h.last!==undefined)h.max=Math.max(h.max||0,t-h.last)
+   h.id=id;h.last=t;ticks[role]++
+   blank=false;badge.textContent=''
+  }catch{watch()}
+  finally{
+    clearTimeout(deadline)
+    setTimeout(frame,165)
+  }
  }
  frame()
 }

@@ -75,10 +75,11 @@ class Studio:
         if u.startswith(BASE+'__lab_feed/'):
             role=u[-1]
             if role not in ('A','B'):return route.abort()
-            feed=self.streams[role]
-            if not feed.fresh():return route.fulfill(status=503,body='No image')
+            snapshot=self.streams[role].read()
+            if not snapshot:return route.fulfill(status=503,body='No image')
+            count,frame=snapshot
             self.sync()
-            return route.fulfill(body=feed.frame,content_type='image/jpeg',headers={'Cache-Control':'no-store','X-Zone':json.dumps(self.zones[role])})
+            return route.fulfill(body=frame,content_type='image/jpeg',headers={'Cache-Control':'no-store','X-Zone':json.dumps(self.zones[role]),'X-Frame':str(count)})
         if 'runsuite' in u.lower():
             part=urlparse(u)
             if (not self.armed or self.clicked or part.path!='/server/api/controller/testSuites/runSuite'
@@ -106,6 +107,7 @@ class Studio:
             self.streams=stack.enter_context(feeds())
             pw=stack.enter_context(sync_playwright())
             args=['--disable-background-timer-throttling','--disable-renderer-backgrounding']
+            if self.record and self.visible:args.append('--force-device-scale-factor=1')
             args+=['--start-maximized','--window-size=1500,950'] if self.visible else ['--window-size=2000,1270']
             browser=pw.chromium.launch(channel='chrome',headless=not self.visible,args=args)
             stack.callback(browser.close)
@@ -202,7 +204,10 @@ class Studio:
                         p.mouse.move(660,565)
                         active=self.frame.get_by_text(name,exact=False).first
                         if self.suite==5 and active.is_visible():
-                            active.evaluate("n=>n.scrollIntoView({block:'center'})")
+                            active.evaluate("""n=>{
+                              const w=n.ownerDocument.defaultView, r=n.getBoundingClientRect();
+                              w.scrollTo(0,w.scrollY+r.top-(w.innerHeight-r.height)/2);
+                            }""")
                         else:p.mouse.wheel(0,540)
             if self.suite==1:
                 cid=db('select case_id from result_detail where result_id='+rid+' order by id desc limit 1')

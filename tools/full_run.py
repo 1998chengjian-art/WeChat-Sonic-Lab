@@ -44,7 +44,10 @@ def before(folder,code,number=5):
         raise
 
 def folder_for(code):
-    confirm_agent()
+    if code=='P01':
+        confirm_agent(review=True)
+    else:
+        confirm_agent()
     folder,_=ms.authorize()
     number=json.loads(ms.ACTIVE.read_text())['number']
     demand(number==5 or (number==4 and code in ('L01','L02')),'套件不允许本步骤。')

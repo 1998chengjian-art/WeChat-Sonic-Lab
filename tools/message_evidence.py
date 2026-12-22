@@ -227,8 +227,26 @@ def _read(phone, action, config, after=False):
     demand(bottom is not None, 'Missing chat toolbar')
     rows = [r for r in rows if r['rect']['y'] < bottom and r['rect']['height'] > 0]
     rows.sort(key=lambda r: r['rect']['y'])
+    marker = config.get('source_text', config.get('token'))
+    generated_pair = False
+    if action == 'gif':
+        from sticker_match import LABELS
+        generated_pair = (expected[0] == LABELS['gif'] and
+                          config.get('sticker_label') == LABELS['sticker'])
+    # M03 immediately follows the numbered M01 and the generated M02 sticker.
+    # iOS can expose the old GIF, this sticker and the new GIF all as "表情".
+    # Bound both windows to the exact M01 row and check the sticker on screen.
+    # Otherwise a previous run sliding off screen cancels out the new GIF.
+    window = 3 if after or not generated_pair else 2
+    if action == 'video' and after and marker:
+        # M05 follows M01, M02 and M03. Preserve the full three-row baseline
+        # when visible: two "表情" labels alone can hide a third before the video.
+        # _problem still compares only the overlap after keyboard reflow.
+        window = 4
+    recent = rows[-window:]
+    round_rows = []
     tail, matches, seconds = [], [], 0
-    for row in rows[-3:]:
+    for row in recent:
         parts = re.split(r'[,，:：]', label(row), maxsplit=1)
         demand(len(parts) == 2 and parts[0] in ('我', phone.peer), 'Chat row changed')
         outgoing = parts[0] == '我'
@@ -243,14 +261,27 @@ def _read(phone, action, config, after=False):
                 # WeChat may label both custom rows simply as "表情". Prove
                 # the type with the distinctive robot, and check GIF motion.
                 is_emote=bool(re.search(r'表情|贴纸|动图|GIF',body,re.I))
+                if generated_pair:
+                    directed = outgoing == (phone.role=='A')
+                    round_rows.append((directed and _matches('text',(marker,''),body)[0],
+                                       directed and is_emote))
                 match=bool(is_emote and after and row is rows[-1] and not pending and
                            outgoing==(phone.role=='A') and match_chat(phone,row['rect'],bottom,action))
         if after and row is rows[-1] and action in ('photo', 'video') and not pending:
             if match or (action == 'video' and not seconds and '视频' in body and '通话' not in body):
                 match, seconds = _gallery(phone, row, action, body, bottom)
         matches.append(bool(match and outgoing == (phone.role == 'A')))
+    if generated_pair:
+        aligned = len(round_rows)==window and round_rows[0][0] and round_rows[1][1]
+        anchored = aligned and not pending and match_chat(phone,recent[1]['rect'],bottom,'sticker')
+        if not after:
+            # A temporary busy indicator is not a verdict. snapshot() will
+            # require two fresh non-pending reads of this same sequence.
+            demand(anchored or (aligned and pending),
+                   'M03 missing current round text or verified M02 sticker. No send.')
+        elif not anchored and matches:
+            matches[-1] = False
     session = getattr(phone, 'prefix', '')
-    marker = config.get('source_text', config.get('token'))
     return _Screen(_digest(phone.role, phone.peer, session, action, expected, marker), tuple(tail),
                    tuple(matches), pending, seconds)
 

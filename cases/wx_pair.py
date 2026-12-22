@@ -22,8 +22,11 @@ def unique_contact():
 
 def start_receipt():
     from full_run import receipt_context
-    with receipt_context('start',Driver().sid):
+    from message_suite import prepare_native_navigation
+    driver=Driver()
+    with receipt_context('start',driver.sid):
         confirm_agent()
+        prepare_native_navigation(driver)
         print('已确认双机复核范围。')
 
 def check_receipt():

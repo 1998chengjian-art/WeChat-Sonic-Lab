@@ -24,16 +24,64 @@ class Acceptance(unittest.TestCase):
         self.assertEqual(acceptance._markers(raw),{('42','12','M03'):1,('48','12','M03'):2})
 
     def test_history_requires_the_exact_suite_size_success_and_evidence(self):
-        rows=['28 5 1 25 1 S01 1 0 1','30 3 1 1 22 P01 1 0 1',
-              '35 4 1 4 13 M04 1 0 0','37 2 3 12 13 M04 1 0 0',
-              '40 5 1 16 23 P01 1 0 1','41 5 3 15 24 L02 1 1 1',
-              '41 5 3 15 10 M01 1 0 0','42 5 0 15 23 L01 1 0 1']
-        receipts={('35','13','M04'):1,('37','13','M04'):1,('41','10','M01'):2}
+        rows=['28 5 1 25 1 S01 1 0','30 3 1 1 22 P01 1 0',
+              '35 4 1 4 13 M04 1 0','37 2 3 12 13 M04 1 0',
+              '40 5 1 16 23 P01 1 0','41 5 3 15 24 L02 1 1',
+              '41 5 3 15 10 M01 1 0','42 5 0 15 23 L01 1 0']
+        receipts=acceptance.Counter({('30','22','P01'):1,('35','13','M04'):1,
+                  ('37','13','M04'):1,('40','23','P01'):1,('41','24','L02'):1,
+                  ('41','10','M01'):2,('42','23','L01'):1})
         with patch.object(acceptance,'db',return_value='\n'.join(rows)), \
                 patch.object(acceptance,'message_markers',return_value=receipts):
             history,last=acceptance.paired_history()
         self.assertEqual(last,{'P01':'30','M04':'37'})
         self.assertEqual(history[5],{'41':('3',set())})
+
+    def test_complete_legacy_connected_receipt_only(self):
+        for status,ok in [('connected',True),('not-connected',False),('missing',False)]:
+            line=f"L01 B 自动接听，A 主动挂断。两端记录 17 ('{status}', 17) 秒。\n"
+            hits=acceptance._markers('34\t23\tx'+line.encode().hex())
+            self.assertEqual(hits['34','23','L01'],int(ok))
+
+    def test_calls_and_review_use_complete_stdout_lines_even_across_utf8_chunks(self):
+        cases={'22':'L01','23':'L02','24':'P01'}
+        rows='\n'.join(f'50 5 1 15 {case} {code} 1 0' for case,code in cases.items())
+        chunks=[]
+        for case,code in cases.items():
+            marker=('已核对 A、B 均回到微信「我」页。' if code=='P01' else
+                    f'{code} B 自动接听，A 主动挂断。两端记录 15 16 秒。')
+            data=('previous line\n'+marker+'\r\n').encode()
+            cut=data.index('，'.encode())+1 if code!='P01' else data.index('核'.encode())+1
+            for part in (data[:cut],data[cut:]):
+                chunks.append(f'50\t{case}\tx{part.hex()}')
+        with patch.object(acceptance,'db',side_effect=[rows,'\n'.join(chunks)]) as db:
+            history,last=acceptance.paired_history()
+        self.assertEqual(history[5]['50'],('1',set(cases.values())))
+        self.assertEqual(last,{code:'50' for code in cases.values()})
+        sql=db.call_args_list[-1].args[0]
+        self.assertIn('hex(d.log)',sql)
+        self.assertIn('d.status=1',sql)
+        self.assertIn('order by d.result_id,d.id',sql)
+        self.assertNotIn("left(c.name,1)='M'",sql)
+
+    def test_calls_and_review_reject_partial_duplicate_or_misplaced_evidence(self):
+        voice='L01 B 自动接听，A 主动挂断。两端记录 15 15 秒。\n'
+        video=voice.replace('L01','L02')
+        review='已核对 A、B 均回到微信「我」页。\n'
+        def chunk(report,case,part):
+            return f'{report}\t{case}\tx{part.encode().hex()}'
+        rows='\n'.join(f'{rid} 5 1 15 {case} {code} 1 0'
+                       for rid in (50,51) for case,code in enumerate(('L01','L02','P01'),22))
+        chunks='\n'.join([
+            chunk(50,22,voice+voice),chunk(50,23,voice),
+            chunk(50,24,review[:8]),chunk(51,24,review[8:]),
+            chunk(51,22,'prefix '+voice+voice[:-3]),
+            chunk(51,23,video[:15]),'51\t23\t-',chunk(51,23,video[15:]),
+        ])
+        with patch.object(acceptance,'db',side_effect=[rows,chunks]):
+            history,last=acceptance.paired_history()
+        self.assertEqual(last,{})
+        self.assertEqual(history[5],{'50':('1',set()),'51':('1',set())})
 
     def test_offline_asset_check_does_not_touch_a_phone(self):
         import prepare_assets

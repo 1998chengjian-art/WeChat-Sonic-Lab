@@ -56,12 +56,13 @@ class Phone:
         self.prefix=''
         # A fresh XCTest session may briefly foreground the runner on either phone.
         # Only poll reads at entry. Once interacting, guard() still fails immediately.
-        if new or session:
-            for delay in (.25, .5, .8, 1, 1.5, 2):
-                demand(not self.request('/wda/locked'),self.role+' unlock first')
-                if self.request('/wda/activeAppInfo')['bundleId']=='com.tencent.xin':break
-                time.sleep(delay)
-        self.guard()
+        delays=(.25, .5, .8, 1, 1.5, 2) if new or session else ()
+        for delay in delays:
+            demand(not self.request('/wda/locked'),self.role+' unlock first')
+            if self.request('/wda/activeAppInfo')['bundleId']=='com.tencent.xin':break
+            time.sleep(delay)
+        else:
+            self.guard()
         # /window/size asks XCTest for the app frame and can crash a runner on
         # a long Contacts list. Both bound iPhones use a 3x portrait display.
         from PIL import Image
@@ -85,7 +86,12 @@ class Phone:
         # A busy map can leave WDA temporarily unable to service a status GET.
         # Bound the total wait and never retry a POST, including a click.
         status_read=payload is None and path in ('/wda/locked','/wda/activeAppInfo')
-        timeouts=(4,5,8) if status_read else (12,)
+        # Report 48 showed a 17.5s gap during a snapshot. A predicate lookup
+        # can wait for its original answer. Never reissue a POST. The call
+        # reader still caps the entire sample with its shorter deadline.
+        lookup=(path.endswith('/elements') and isinstance(payload,dict)
+                and payload.get('using')=='predicate string')
+        timeouts=(4,5,8) if status_read else (20,) if lookup else (12,)
         for attempt,timeout in enumerate(timeouts):
             try:
                 with self.http.open(req,timeout=timeout) as res:result=json.load(res)

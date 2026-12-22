@@ -33,8 +33,8 @@ def text():
 def bubbles(p,body):
     return p.find("type == 'XCUIElementTypeOther' AND (label CONTAINS '"+body+"' OR name CONTAINS '"+body+"') AND rect.y > 92 AND visible == 1")
 
-def value(a):
-    return a.req(a.path(a.field())+'/attribute/value')
+def value(a, field=None):
+    return a.req(a.path(a.field() if field is None else field)+'/attribute/value')
 
 def native_draft(a,b):
     """Validate a fresh native input. Repair only the observed UTF-16 split before sending."""

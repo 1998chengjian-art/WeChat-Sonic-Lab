@@ -33,6 +33,21 @@ static int USBSlot(int first,int second,int role) {
     return first==role ? 0 : 1;
 }
 
+// A missed discovery poll is not a disconnect. These times refer to a single
+// capture session, never to a cached image or a previously bound device.
+static BOOL USBStillListed(BOOL connected,double lastListed,double now) {
+    return connected && now>=lastListed && now-lastListed<2.5;
+}
+
+static BOOL USBKeepLayer(BOOL running,BOOL active,int width,int height,double lastVerified,double now) {
+    return running && active && width==0 && height==0 && lastVerified>0 &&
+           now>=lastVerified && now-lastVerified<2.5;
+}
+
+static double USBRetryDelay(NSUInteger failures) {
+    return 1.5*(1U<<MIN(failures,(NSUInteger)3));
+}
+
 static NSRect USBViewerFrame(NSRect screen) {
     CGFloat usableW=NSWidth(screen)*.44-12;
     CGFloat usableH=NSHeight(screen)-64;

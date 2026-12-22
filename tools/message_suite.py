@@ -215,6 +215,17 @@ def finish_photo(driver,folder,number):
     once(folder/'messages-restored',driver.sid)
     print('M04 02 双机已回到微信「我」页',flush=True)
 
+def prepare_native_navigation(driver):
+    """Bound XCTest's app-idle wait on the contacts path for this session.
+
+    A permanently animating chat list consumed five ten-second waits in #50.
+    Sonic still checks each page, locator and contact before composing.
+    """
+    driver.cmd('/appium/settings', {'settings': {
+        'waitForIdleTimeout': .75, 'animationCoolOffTimeout': .2
+    }})
+
+
 def run_action(action, driver, folder, opts):
     from message_evidence import snapshot,verify_delivery
     from message_actions import compose,OPENED,PANEL_TARGETS
@@ -229,6 +240,8 @@ def run_action(action, driver, folder, opts):
     from full_run import before
     before(folder,step,number)
     if action=='gate':
+        if search:
+            prepare_native_navigation(driver)
         print(step,'Sonic report and bound devices verified',flush=True)
         return
     def live():

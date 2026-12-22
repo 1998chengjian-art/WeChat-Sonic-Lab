@@ -134,9 +134,33 @@ def check_pair(sid=None, navigate=True, menu=True, root=P, library=None):
         inspect_menu(a,library)
     print('PASS  Both screens show the same earlier test message. No new send or call.',flush=True)
 
-def confirm_agent():
+def await_review_pair(timeout=8):
+    """P01 only. Wait for the SAME idle receiver. Never relaunch WDA or replay a tap."""
+    from wda_session import ready
+    ids = (bound('A'), bound('B'))
+    deadline = time.monotonic() + timeout
+    announced = False
+    while True:
+        demand(ids == (bound('A'), bound('B')), 'P01 device binding changed')
+        status = db("select status from devices where agent_id=1 and platform=2 "
+                    "and lower(replace(ud_id,'-',''))='"+ids[1]+"'")
+        demand(status in ('ONLINE','OFFLINE','DISCONNECTED'), 'P01 B missing or busy')
+        if status=='ONLINE' and registered('AB') and ready('B'):
+            demand(ids == (bound('A'), bound('B')), 'P01 device binding changed')
+            if announced:print('P01 双机状态已恢复，继续核对原编号。',flush=True)
+            return
+        left = deadline - time.monotonic()
+        demand(left>0, 'P01 pair unavailable. Check USB, iOS registrations and B driver. No action replayed.')
+        if not announced:
+            print('P01 等待双机注册和 B 驱动恢复，仅重查连接。',flush=True)
+            announced=True
+        time.sleep(min(.6,left))
+
+def confirm_agent(*,review=False):
     demand(len(sys.argv)>=5 and norm(sys.argv[2])==bound('A'),'Only bound A can host this check')
     demand(db("select project_name from projects where id=1")=='WeChat iOS Lab','Wrong lab')
+    if review:
+        return await_review_pair()
     demand(registered('AB'),'Wait for both iOS registrations')
     demand(db("select status from devices where agent_id=1 and lower(replace(ud_id,'-',''))='"+bound("B")+"'")=='ONLINE',
            'B must be online and idle')

@@ -64,8 +64,13 @@
 @property (strong) AVCaptureSession *session;
 @property (strong) AVCaptureVideoPreviewLayer *layerVideo;
 @property (strong) dispatch_queue_t sessionQueue;
-@property (copy) NSString *sourceID;
+@property (strong) AVCaptureDevice *source;
+@property (copy) NSString *binding;
 @property BOOL starting;
+@property BOOL stopping;
+@property double startedAt, lastListed, lastVerified, retryAt;
+@property NSUInteger failures;
+@property CMVideoDimensions verifiedSize, displaySize;
 - (void)resetWithMessage:(NSString *)message;
 - (void)refresh:(NSArray<AVCaptureDevice *> *)devices binding:(NSString *)expected;
 - (CMVideoDimensions)dimensions;
@@ -81,8 +86,9 @@
     if (!self.starting && self.session.isRunning) {
         for (AVCaptureInput *input in self.session.inputs) {
             for (AVCaptureInputPort *port in input.ports) {
-                if ([port.mediaType isEqual:AVMediaTypeVideo] && port.formatDescription)
-                    return CMVideoFormatDescriptionGetDimensions(port.formatDescription);
+                CMFormatDescriptionRef format=port.formatDescription;
+                if ([port.mediaType isEqual:AVMediaTypeVideo] && format)
+                    return CMVideoFormatDescriptionGetDimensions(format);
             }
         }
     }
@@ -92,13 +98,35 @@
     self.state=message;
     [self.layerVideo removeFromSuperlayer];
     self.layerVideo=nil;
-    self.sourceID=nil;
+    self.source=nil;
+    self.lastVerified=0;
+    self.verifiedSize=self.displaySize=(CMVideoDimensions){0,0};
     self.starting=NO;
     AVCaptureSession *old=self.session;
     self.session=nil;
-    if (old) dispatch_async(self.sessionQueue,^{ [old stopRunning]; });
+    if (old) {
+        self.stopping=YES;
+        dispatch_async(self.sessionQueue,^{
+            [old stopRunning];
+            dispatch_async(dispatch_get_main_queue(),^{ self.stopping=NO; });
+        });
+    }
+}
+- (void)retryWithMessage:(NSString *)message {
+    [self resetWithMessage:message];
+    double delay=USBRetryDelay(self.failures);
+    self.retryAt=CACurrentMediaTime()+delay;
+    self.failures=MIN(self.failures+1,(NSUInteger)3);
+    NSLog(@"USB preview retry in %.1fs (%@)",delay,message);
 }
 - (void)refresh:(NSArray<AVCaptureDevice *> *)devices binding:(NSString *)expected {
+    double now=CACurrentMediaTime();
+    if (![expected isEqualToString:self.binding]) {
+        [self resetWithMessage:@"正在核对设备绑定"];
+        self.binding=expected;
+        self.retryAt=0;
+        self.failures=0;
+    }
     AVCaptureDevice *dev=nil;
     for (AVCaptureDevice *candidate in devices) {
         if (!USBSourceMatches(candidate.uniqueID,expected)) continue;
@@ -108,11 +136,44 @@
         }
         dev=candidate;
     }
-    if (!dev) {
+    if (dev) self.lastListed=now;
+    if (!dev && !(self.session && USBStillListed(self.source.isConnected,self.lastListed,now))) {
         [self resetWithMessage:@"请用数据线连接对应的 iPhone，解锁并信任这台 Mac"];
         return;
     }
-    if ([self.sourceID isEqualToString:dev.uniqueID] && (self.starting || self.session.isRunning)) return;
+    if (self.session) {
+        if ((dev && ![dev.uniqueID isEqualToString:self.source.uniqueID]) || !self.source.isConnected) {
+            [self retryWithMessage:@"视频源已断开，正在重新连接"];
+            return;
+        }
+        if (self.starting) {
+            if (now-self.startedAt>15)
+                [self retryWithMessage:@"启动超时，请检查解锁与预览权限"];
+            return;
+        }
+        CMVideoDimensions size=self.dimensions;
+        BOOL active=self.layerVideo.connection.isActive;
+        if (active && USBFrameRole(size.width,size.height)) {
+            self.lastVerified=now;
+            self.verifiedSize=self.displaySize=size;
+            if (now-self.startedAt>5) self.failures=0;
+            return;
+        }
+        // Keep the live layer only for a briefly absent format description.
+        // A different nonempty format must never inherit the previous role.
+        if (USBKeepLayer(self.session.isRunning,active,size.width,size.height,self.lastVerified,now)) {
+            self.displaySize=self.verifiedSize;
+            return;
+        }
+        self.displaySize=(CMVideoDimensions){0,0};
+        self.state=@"正在核对手机屏幕尺寸…";
+        if (size.width || size.height) self.verifiedSize=(CMVideoDimensions){0,0};
+        double anchor=self.lastVerified ?: self.startedAt;
+        if (now-anchor>(self.lastVerified ? 2.5 : 10))
+            [self retryWithMessage:@"此路画面中断，正在重新连接"];
+        return;
+    }
+    if (self.stopping || now<self.retryAt || !dev) return;
     [self resetWithMessage:@"正在连接 iPhone 屏幕…"];
     AVAuthorizationStatus access=[AVCaptureDevice authorizationStatusForMediaType:AVMediaTypeVideo];
     if (access==AVAuthorizationStatusDenied || access==AVAuthorizationStatusRestricted) {
@@ -123,7 +184,7 @@
     AVCaptureDeviceInput *input=[AVCaptureDeviceInput deviceInputWithDevice:dev error:&error];
     AVCaptureSession *session=[AVCaptureSession new];
     if (!input || ![session canAddInput:input]) {
-        self.state=@"请检查手机解锁状态、USB 预览权限和其他投屏程序";
+        [self retryWithMessage:@"请检查手机解锁状态、USB 预览权限和其他投屏程序"];
         return;
     }
     for (AVCaptureInputPort *port in input.ports) {
@@ -133,7 +194,8 @@
     self.layerVideo=[AVCaptureVideoPreviewLayer layerWithSession:session];
     self.layerVideo.videoGravity=AVLayerVideoGravityResizeAspect;
     self.session=session;
-    self.sourceID=dev.uniqueID;
+    self.source=dev;
+    self.startedAt=now;
     self.starting=YES;
     // Starting the second phone must not block drawing or moving the window.
     dispatch_async(self.sessionQueue,^{
@@ -142,7 +204,7 @@
             if (self.session!=session) return;
             self.starting=NO;
             if (session.isRunning) self.state=@"正在核对手机屏幕尺寸…";
-            else [self resetWithMessage:@"USB 画面已中断，正在等待重连"];
+            else [self retryWithMessage:@"USB 画面已中断，正在等待重连"];
 
         });
     });
@@ -196,6 +258,7 @@
     NSString *a=USBReadBinding([root stringByAppendingPathComponent:@"phone"]);
     NSString *b=USBReadBinding([root stringByAppendingPathComponent:@"phone-b"]);
     if (a && [a isEqualToString:b]) {
+        for (USBFeed *feed in self.feeds) [feed resetWithMessage:@"设备绑定重复"];
         [self.phoneA present:nil message:@"设备绑定重复，请核对 A 和 B"];
         [self.phoneB present:nil message:@"设备绑定重复，请核对 A 和 B"];
         return;
@@ -207,7 +270,7 @@
     if (b) [self.feeds[1] refresh:sources binding:b];
     else [self.feeds[1] resetWithMessage:@"请先核对 B 机的绑定"];
 
-    CMVideoDimensions x=self.feeds[0].dimensions,y=self.feeds[1].dimensions;
+    CMVideoDimensions x=self.feeds[0].displaySize,y=self.feeds[1].displaySize;
     int first=USBFrameRole(x.width,x.height),second=USBFrameRole(y.width,y.height);
     int left=USBSlot(first,second,1),right=USBSlot(first,second,2);
     NSString *status=[NSString stringWithFormat:@"USB feeds %dx%d %dx%d | left A=%d right B=%d",x.width,x.height,y.width,y.height,left,right];
@@ -221,8 +284,10 @@
         int slot=i ? right : left;
         PhonePreview *panel=i ? self.phoneB : self.phoneA;
         NSString *message=@"画面无法唯一匹配，请核对两台手机型号和连接";
-        if (slot<0 && (!x.width || !y.width))
-            message=self.feeds[x.width ? 1 : 0].state ?: @"等待手机连接";
+        if (slot<0 && (!x.width || !y.width)) {
+            int missing=(!x.width && !y.width) ? i : (x.width ? 1 : 0);
+            message=self.feeds[missing].state ?: @"等待手机连接";
+        }
         [panel present:slot<0 ? nil : self.feeds[slot].layerVideo message:message];
     }
     [CATransaction commit];

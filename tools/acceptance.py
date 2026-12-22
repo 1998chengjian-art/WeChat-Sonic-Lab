@@ -1,5 +1,6 @@
 """Read the latest independent runs in project 1. Never launch or modify a suite."""
 from collections import Counter
+import re
 from lab import db
 from message_suite import TYPES,MESSAGE_ORDER,LABELS
 from suite_plan import ORDER,FULL_ORDER
@@ -10,6 +11,10 @@ NAMES={**dict(zip(MESSAGE_ORDER,LABELS)),'L01':'语音电话','L02':'视频电�
 MARKERS={f'{code} {kind} PASS fresh outgoing + incoming':code
          for code,kind in zip(MESSAGE_ORDER,TYPES)}
 MARKERS['M04 02 双机已回到微信「我」页']='restored'
+MARKERS['已核对 A、B 均回到微信「我」页。']='P01'
+# #34 printed the receiver as a connected tuple. Match that complete
+# historical form as well as today's two integer durations.
+CALL_MARKER=re.compile(r"(L01|L02) B 自动接听，A 主动挂断。两端记录 [0-9]+ (?:[0-9]+|\('connected', [0-9]+\)) 秒。")
 
 def _markers(raw):
     """Sonic may split one stdout line across consecutive rows (report 42)."""
@@ -20,6 +25,8 @@ def _markers(raw):
         for line in stream.decode('utf-8',errors='replace').splitlines():
             if line in MARKERS:
                 hits[(*key,MARKERS[line])]+=1
+            elif match:=CALL_MARKER.fullmatch(line):
+                hits[(*key,match[1])]+=1
         stream.clear()
     for row in raw.splitlines():
         report,case,chunk=row.split('\t')
@@ -36,25 +43,20 @@ def message_markers(ids):
     ids=set(ids)
     if not ids:return Counter()
     if not all(r.isdecimal() for r in ids):raise ValueError('Invalid report ID')
-    # Non-stdout events separate scripts. Hex keeps tabs and newlines intact
-    # across the mysql client's line-oriented output. No chat labels are logged.
+    # Keep every intervening event as a boundary, even one with no case.
+    # Hex preserves line endings and partial UTF-8 characters across chunks.
     return _markers(db(f"""select d.result_id,d.case_id,
-             if(d.des='Script stdout' and d.status=1,concat('x',hex(d.log)),'-')
-             from result_detail d join test_cases c on c.id=d.case_id
-             where c.project_id=1 and left(c.name,1)='M'
-             and d.result_id in ({','.join(sorted(ids))}) order by d.result_id,d.id"""))
+             if(d.des='Script stdout' and d.status=1 and c.project_id=1
+                and left(c.name,1) in ('M','L','P'),concat('x',hex(d.log)),'-')
+             from result_detail d left join test_cases c on c.id=d.case_id
+             where d.result_id in ({','.join(sorted(ids))}) order by d.result_id,d.id"""))
 
 def paired_history():
     """Keep receipts per report. Never combine different suites into a pass."""
     raw=db("""select r.id,r.suite_id,r.status,r.send_msg_count,
                     coalesce(c.id,0),coalesce(left(c.name,3),'-'),
                     sum(if(d.status=1 and d.des='' and d.log='',1,0)),
-                    sum(if(d.status=4,1,0)),
-                    sum(if(d.des='Script stdout' and case
-                       when left(c.name,3) in ('L01','L02')
-                            then d.log like concat(left(c.name,3),' B 自动接听，A 主动挂断。两端记录%')
-                       when left(c.name,3)='P01' then d.log like '已核对 A、B 均回到微信%'
-                       else 0 end,1,0))
+                    sum(if(d.status=4,1,0))
               from results r left join result_detail d on d.result_id=r.id
               left join test_cases c on d.case_id=c.id and c.project_id=1
               where r.project_id=1 and r.suite_id in (2,3,4,5)
@@ -64,12 +66,11 @@ def paired_history():
     last={}
     markers=message_markers(row.split()[0] for row in raw.splitlines())
     for row in raw.splitlines():
-        rid,number,status,size,case,code,done,errors,receipt=row.split()
-        if code in MESSAGE_ORDER:receipt=str(markers[rid,case,code])
+        rid,number,status,size,case,code,done,errors=row.split()
         n=int(number)
         if int(size)!=len(PAIRED[n]) or status=='0':continue
         outcome=history[n].setdefault(rid,(status,set()))
-        if code in PAIRED[n] and done==receipt=='1' and errors=='0':
+        if code in PAIRED[n] and done=='1' and errors=='0' and markers[rid,case,code]==1:
             if code in outcome[1]:raise RuntimeError('同一报告中的用例编号重复。')
             outcome[1].add(code)
             last[code]=rid

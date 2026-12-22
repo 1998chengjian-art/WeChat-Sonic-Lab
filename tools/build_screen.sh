@@ -37,7 +37,7 @@ cat > "$P/Contents/Info.plist" <<'PLIST'
 <key>CFBundleName</key><string>WeChat Lab USB</string>
 <key>CFBundleIdentifier</key><string>org.wxlab.usbpreview</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleVersion</key><string>4</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>NSCameraUsageDescription</key><string>仅预览已连接的 iPhone 屏幕，不录制或上传。</string>
 <key>NSMicrophoneUsageDescription</key><string>iPhone 的 USB 复合视频源可能需要此权限。程序不添加麦克风输入或保存录音。</string>

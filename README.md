@@ -8,6 +8,10 @@ This is a WeChat adaptation of a BOTIM assignment. The signed iOS tests use pers
 - Task 1 uses [one exported catalog](cases/sonic.json) and a [step-by-step case list](docs/三语用例步骤.md). The export is a project-specific format for [the installer](tools/install_cases.py). For the actions, design choices and execution path, see the sections below.
 - Task 2 needs only Python. Run `python3 demo_bubble_sort.py` and `python3 run_sort_tests.py` from this folder. Read [the algorithm walkthrough](docs/BUBBLE_SORT.md) for the manual trace and complexity analysis.
 
+### Verified on the devices
+
+Settings suite 01 passed nine cases in each of reports #27, #28 and #29. The combined demonstration passed all 15 cases in [report #51](docs/report-51.md), including two-device receipts for the twelve message types, auto-answer for two calls and a final read-only check. **Standalone message suite 02 still needs three consecutive successful runs.** Raw phone recordings are kept out of this public repository.
+
 ## Quick start on macOS · 本机部署
 
 Use a dedicated, empty parent directory on macOS 14 with Git, Python 3.9+ and JDK 17. The checkout name `submission` matters. Keep the database, downloaded binaries, generated passwords and signing files outside Git. [中文部署与双机接入](docs/部署到新Mac.md)
@@ -85,7 +89,7 @@ Set up a dedicated contact card with the owner's consent using launcher 20 or `p
 2. For the terminal option, with the two phones at Me and one consenting test contact, run `python3 tools/authorize_messages.py` in the terminal. Check the recipient, keep the terminal open and click Run on 02 in the original Sonic client within 120 seconds of confirmation. Review the four fixture labels and consent for one real run. Prepare a dedicated camera target and voice environment. The first-use prompt handler accepts only scoped camera, microphone and one-time location choices after operator confirmation. Photos and address book access require user selection of test items only. Unexpected prompts stop the run.
 3. The script rechecks the case list and scripts, bound sender, paired account names, report ID, step order and active operator. M01 searches by contact name, then each case checks both chat headers, the empty inputs and stable pre-send snapshots. The irreversible attempt is marked before a send. No automatic replay is allowed. Only two stable, fresh, typed matches on A and B complete an item. Every item has an independent decision in the Sonic step log. M11 quotes M01. M12 forwards the new reply back to the same contact.
 4. In #42, WeChat exposed the voice duration as `3''` and added an unplayed flag on B. The parser missed the two ASCII apostrophes. After the fix, two read-only checks on each phone confirmed a 3 s note after the photo. We kept #42 failed and did not replay the send. The regression tests reject malformed durations, unequal lengths and call records.
-5. The full suite needs three independent supervised passes. Run `python3 tools/acceptance.py` for the latest results and evidence counts. Read-only 03, call extension 04, debug sessions and local tests never count toward suite 02. Re-record the final backup with 01 and 02 within five minutes once the full run is verified.
+5. To check three consecutive independent passes of 02, run `python3 tools/acceptance.py`. Only supervised runs of 02 qualify. Each run must have all 12 results and both devices must finish the cleanup checks. The combined demonstration has a separate report history.
 
 ## From Run to result
 

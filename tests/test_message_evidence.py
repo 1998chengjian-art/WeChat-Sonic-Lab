@@ -274,3 +274,108 @@ class EvidenceTests(unittest.TestCase):
         self.assertFalse(evidence._problem(before, evidence._read(p, 'video', FIXTURE)))
         p.history = p.history[-1:]
         self.assertTrue(evidence._problem(before, evidence._read(p, 'video', FIXTURE)))
+
+    def test_report49_previous_gif_leaves_window_on_both_phones(self):
+        cfg = dict(FIXTURE, sticker_label='WX-S', gif_label='WX-G')
+        phones = (FixturePhone('A'), FixturePhone('B'))
+        for p in phones:
+            for text in ('表情', cfg['token'], '表情'):
+                p.append(text)
+        def robot(p, rect, bottom, kind):
+            return rect['y'] == {'sticker':274,'gif':331}[kind]
+        with patch('sticker_match.match_chat', side_effect=robot):
+            before = [evidence.snapshot(p, 'gif', cfg) for p in phones]
+            for p in phones:
+                p.append('表情')
+            with patch.object(evidence.time, 'monotonic', side_effect=[0,1,2,46]):
+                self.assertTrue(evidence.verify_delivery(*phones,'gif',cfg,*before))
+            self.assertEqual([p.calls for p in phones],[4,4])
+            self.assertNotIn(cfg['token'],repr(before))
+
+    def test_report49_no_send_with_unrelated_anchor_or_missing_sticker(self):
+        cfg = dict(FIXTURE, sticker_label='WX-S', gif_label='WX-G')
+        for token, reverse, valid in [('old',False,True),(cfg['token'],True,True),
+                                      (cfg['token'],False,False)]:
+            p=FixturePhone('A')
+            p.append(token)
+            p.append('表情', reverse=reverse)
+            with patch('sticker_match.match_chat', return_value=valid), \
+                 self.assertRaisesRegex(RuntimeError,'No send'):
+                evidence.snapshot(p,'gif',cfg)
+
+    def test_busy_sticker_requires_two_later_clean_reads_before_gif(self):
+        cfg=dict(FIXTURE,sticker_label='WX-S',gif_label='WX-G')
+        p=FixturePhone('A')
+        p.append(cfg['token'])
+        p.append('表情')
+        find=p.find
+        def one_busy(query):
+            rows=find(query)
+            return rows+[element('ActivityIndicator','',460)] if p.calls==1 else rows
+        p.find=one_busy
+        with patch('sticker_match.match_chat',return_value=True) as match:
+            self.assertFalse(evidence.snapshot(p,'gif',cfg).pending)
+            self.assertEqual(p.calls,3)
+            self.assertEqual(match.call_count,2)
+        p.controls.append(element('ActivityIndicator','',460))
+        with self.assertRaisesRegex(RuntimeError,'not stable'):
+            evidence.snapshot(p,'gif',cfg)
+
+    def test_report49_no_stale_or_duplicate_receipt(self):
+        cfg = dict(FIXTURE, sticker_label='WX-S', gif_label='WX-G')
+        for bad in ('old','repeated','intervening','incoming','changed ID','static','lost sticker'):
+            p=FixturePhone('B')
+            p.append('表情')
+            p.append(cfg['token'])
+            p.append('表情')
+            with patch('sticker_match.match_chat', return_value=True):
+                before=evidence.snapshot(p,'gif',cfg)
+            if bad=='changed ID':p.history[1]='sender,old'
+            if bad=='intervening':p.append('other')
+            if bad!='old':p.append('表情', reverse=bad=='incoming')
+            if bad=='repeated':p.append('表情')
+            def visible(phone, rect, bottom, kind):
+                return kind != {'static':'gif','lost sticker':'sticker'}.get(bad)
+            with self.subTest(bad=bad),patch('sticker_match.match_chat',side_effect=visible):
+                after=evidence._read(p,'gif',cfg,after=True)
+                self.assertTrue(evidence._problem(before,after))
+
+    def test_repeated_generic_rows_still_fail_without_anchor(self):
+        a=evidence._Screen(b'key',(b'E',b'T',b'E'),(False,)*3,False,0)
+        b=evidence._Screen(b'key',(b'T',b'E',b'E'),(False,False,True),False,0)
+        self.assertEqual(evidence._problem(a,b),'ambiguous repeated bubble')
+
+    def test_m05_extra_emote_before_video_on_either_phone(self):
+        cfg = dict(source_text='Hello مرحبا 🙂 LAB-1800000000001',
+                   sticker_label='WX-S', gif_label='WX-G')
+        for extra_on in 'AB':
+            phones = FixturePhone('A'), FixturePhone('B')
+            for p in phones:
+                for body in ('表情', cfg['source_text'], '表情', '表情'):
+                    p.append(body)
+            before = [evidence.snapshot(p, 'video', cfg) for p in phones]
+            for p in phones:
+                if p.role == extra_on:
+                    p.append('表情')
+                p.append(LABELS['video'])
+            with self.subTest(extra_on=extra_on), \
+                 patch.object(evidence.time, 'monotonic', side_effect=[0, 1, 2, 46]), \
+                 self.assertRaisesRegex(RuntimeError, extra_on+' missing previous row or extra messages'):
+                evidence.verify_delivery(*phones, 'video', cfg, *before)
+
+    def test_m05_preserves_old_history_and_keyboard_reflow(self):
+        cfg = dict(source_text='Hello مرحبا 🙂 LAB-1800000000001',
+                   sticker_label='WX-S', gif_label='WX-G')
+        for visible_before, visible_after in ((6, 6), (6, 2), (6, 1), (1, 6)):
+            p = FixturePhone('B')
+            for body in ('Hello مرحبا 🙂 LAB-1800000000000', '表情', '表情',
+                         cfg['source_text'], '表情', '表情'):
+                p.append(body)
+            history = p.history
+            p.history = history[-visible_before:]
+            before = evidence.snapshot(p, 'video', cfg)
+            p.history = history[-visible_after:]
+            p.append(LABELS['video'])
+            with self.subTest(before=visible_before, after=visible_after):
+                after = evidence._read(p, 'video', cfg, after=True)
+                self.assertEqual(evidence._problem(before, after), '')

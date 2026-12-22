@@ -15,9 +15,10 @@ This exercise uses WeChat on two real iPhones with prior approval for the substi
 | 01 · Settings | Nine checks of visible content across Settings and its first-level pages. The normal exit returns to Me. | Reports #27, #28 and #29 each passed 9/9 consecutively. Report #38 also passed. |
 | 02 · Messages | Twelve distinct message types to one named peer. Sender and receiver are checked separately. | Standalone #42 stopped at the voice-note check after five passes. Its duration parser was corrected and checked against the two devices. Three consecutive standalone successes are still pending. |
 | 03 · Pair check | Read-only inspection of the bound conversations. | Standalone report #41 passed. |
-| 04 and 05 · Extensions | Voice and video calls, two-device checks and reuse of the original message cases. | An earlier combined run #46 passed the twelve message cases and voice. Video timing failed. Current 15-case #47 stopped at the contact search in M01. The search was revised and rehearsed without sending. A complete pass is pending. |
+| 04 · Calls | Text, photo and two calls. | The voice and video cases passed in 05. No standalone 04 pass is claimed. |
+| 05 · Combined demo | 12 message cases, two calls, then a read-only check on both devices. | [Report #51](report-51.md) passed 15/15 with 146 successful presence checks and zero step errors. In #50, B disconnected during the last case. |
 
-The TSV counts cases that finished, including unsuccessful cases. A completed-case count alone does not establish a pass. Earlier reports reflect the case order and scope that existed on those runs. No current case initiates a payment. No old run is counted as a new pass. A first-use permission path can only be verified on a device where that prompt is still pending. A live rating prompt was not observed.
+In the TSV, report_status 1 means passed and 3 means failed. The TSV counts cases that finished, including unsuccessful cases. A completed-case count alone does not establish a pass. Earlier reports reflect the case order and scope that existed on those runs. No current case initiates a payment. No old run is counted as a new pass. A first-use permission path can only be verified on a device where that prompt is still pending. A live rating prompt was not observed.
 
 ## Reproduce or investigate
 

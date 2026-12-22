@@ -72,7 +72,7 @@ class Suite(TestCase):
 
     def exercise(self,failed=None):
         d=self.dir
-        driver=SimpleNamespace(sid='session-ab',front=Mock(),library={},host='http://127.0.0.1:1234')
+        driver=SimpleNamespace(sid='session-ab',front=Mock(),cmd=Mock(),library={},host='http://127.0.0.1:1234')
         devices={r:Mock(role=r) for r in 'AB'}
         attempts=[]
         def deliver(action):
@@ -101,6 +101,8 @@ class Suite(TestCase):
             for i,action in enumerate(ms.TYPES):
                 driver.sid='session-'+str(i)
                 ms.dispatch('gate',driver)
+                driver.cmd.assert_called_once_with('/appium/settings',{'settings':{
+                    'waitForIdleTimeout': .75,'animationCoolOffTimeout': .2}})
                 ms.dispatch('contact',driver)
                 if action in actions.PANEL_TARGETS:ms.dispatch('panel',driver)
                 if action in ('photo','video'):ms.dispatch('preview_'+action,driver)

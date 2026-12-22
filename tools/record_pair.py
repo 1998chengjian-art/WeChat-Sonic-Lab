@@ -26,6 +26,14 @@ def chapter_index(entries):
     return '\n'.join(lines)+'\n'
 
 
+def check_streams(gaps):
+    """Screen delivery is independent of the verdict in Sonic."""
+    demand(isinstance(gaps,list) and len(gaps)==2,'缺少双机画面间隔记录，请人工复核原片。')
+    for role,gap in zip('AB',gaps):
+        demand(type(gap) is int and 0 <= gap <= 8000,
+               f'{role} 机画面更新中断或间隔未知（{gap} ms）。原片已保存，请检查该路投屏。')
+
+
 def capture(number, pair, options, *, visible=True):
     """The operator or the caller has confirmed one specific round and its scope."""
     demand(number in (2,4,5),'Only verified message and call suites.')
@@ -37,6 +45,8 @@ def capture(number, pair, options, *, visible=True):
     with Studio(number,True,visible,full_view=True).open() as view:
         demand(view.page.evaluate('window.rawUSB===true && ticks.A>3 && ticks.B>3'),
                '未确认双机实时画面。')
+        frames=view.page.evaluate('[ticks.A,ticks.B]')
+        view.page.wait_for_function('f=>ticks.A>f[0] && ticks.B>f[1]',arg=frames,timeout=5000)
         with ms.permit(options,number) as folder:
             if number in (4,5):
                 ms.once(folder/'confirmed-recording')
@@ -44,11 +54,17 @@ def capture(number, pair, options, *, visible=True):
             view.pair=pair
             demand(scope()==pair,'核对本轮设备与联系人。')
             passed=view.run()
+            if number==5:
+                gaps=view.page.evaluate('window.feedGaps()')
+                print('两机最长画面更新间隔 ms',gaps,flush=True)
             print('报告',view.rid,'双机画面帧数',view.page.evaluate('[ticks.A,ticks.B]'),flush=True)
     if passed and number==5:
         from fit_video import binaries, export, inspect
         from join_recordings import native_format
         index=chapter_index(view.chapters)
+        # Preserve validated timestamps even if the local encoder is interrupted.
+        view.recording_path.with_suffix('.tsv').write_text(index,encoding='utf-8-sig')
+        check_streams(gaps)
         print('已保存无声原片。正在导出同一报告的原速完整版。',flush=True)
         try:
             with binaries() as (fm,probe):
