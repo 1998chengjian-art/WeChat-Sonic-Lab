@@ -13,12 +13,22 @@ This exercise uses WeChat on two real iPhones with prior approval for the substi
 | Scope | What the implementation checks | Last captured evidence |
 | --- | --- | --- |
 | 01 · Settings | Nine checks of visible content across Settings and its first-level pages. The normal exit returns to Me. | Reports #27, #28 and #29 each passed 9/9 consecutively. Report #38 also passed. |
-| 02 · Messages | Twelve distinct message types to one named peer. Sender and receiver are checked separately. | Standalone #42 stopped at the voice-note check after five passes. Its duration parser was corrected and checked against the two devices. Three consecutive standalone successes are still pending. |
+| 02 · Messages | Twelve distinct message types to one named peer. Sender and receiver are checked separately. | Run #52 stopped before the camera send when the receiver left the foreground. The first four cases passed. Three consecutive standalone successes are still pending. |
 | 03 · Pair check | Read-only inspection of the bound conversations. | Standalone report #41 passed. |
 | 04 · Calls | Text, photo and two calls. | The voice and video cases passed in 05. No standalone 04 pass is claimed. |
-| 05 · Combined demo | 12 message cases, two calls, then a read-only check on both devices. | [Report #51](report-51.md) passed 15/15 with 146 successful presence checks and zero step errors. In #50, B disconnected during the last case. |
+| 05 · Combined demo | 12 message cases, two calls, then a read-only check on both devices. | [Report #51](report-51.md) passed 15/15 with 146 successful presence checks and zero step errors. Subsequent runs #53–55 failed. See the investigation below. |
 
 In the TSV, report_status 1 means passed and 3 means failed. The TSV counts cases that finished, including unsuccessful cases. A completed-case count alone does not establish a pass. Earlier reports reflect the case order and scope that existed on those runs. No current case initiates a payment. No old run is counted as a new pass. A first-use permission path can only be verified on a device where that prompt is still pending. A live rating prompt was not observed.
+
+## Recent picker failures
+
+In #53, the gallery check could not verify the two test thumbnails. It passed in #54 and #55. The picker now allows up to two extra reads when fewer than two test fixtures are visible on the first scan. It stops on extra matches, an existing selection or a change to the verified pair.
+
+In #54, the file browser failed a directory or selection check. Navigation now requires two stable observations before tapping. When the displayed folder changes, the script discards the old target. It never repeats a navigation tap to the same level.
+
+In #55, the first six cases passed. M08 stopped before sending. The screenshot showed a single 53-byte test document. Replaying it through Vision produced `wX-lab`, which the case-sensitive filter excluded. [The file picker](../tools/phone_document.py) now accepts capitalization variants of the two-letter prefix only in the fixture folder. The name and byte count must appear together in the same tile. WeChat still has to show exactly one selected file named `wx-lab.txt` with the expected size.
+
+The original filter failed on replay. The revised filter found the same target on five replays and three live reads. A subsequent iPhone preview opened the fixture, verified the selection and send control, removed the selection and returned to the chat without sending. This preview did not test delivery or change the failed report.
 
 ## Reproduce or investigate
 

@@ -16,7 +16,7 @@ import time
 from lab import B, P, R, db
 from message_debug import bindings
 from paired_check import confirm_agent, require_clear
-from preview import Phone, demand, idle, exact
+from preview import Phone, demand, idle, exact, WeChatNotForeground
 from display_event import show
 from wda_session import bound
 import roundtrip
@@ -226,6 +226,33 @@ def prepare_native_navigation(driver):
     }})
 
 
+def ready_to_receive(phone, live):
+    """#52: re-read only B before committing a send. Never tap or foreground an app."""
+    demand(phone.role=='B', 'Only B may wait for a receiver check')
+    delays=(.35,.65,1,1.5,2)
+    deadline=time.monotonic()+7
+    for attempt in range(len(delays)+1):
+        try:
+            require_clear(phone)
+            phone.chat()
+            if attempt:
+                # A switch may have changed the chat or the operator's draft.
+                demand(not roundtrip.value(phone),'Draft on B after foreground change')
+                live()
+                require_clear(phone)
+                phone.chat()
+                demand(time.monotonic()<=deadline,'Receiver validation timed out before send')
+                print('B 微信已恢复，已再次核对本轮授权、单聊和输入框。',flush=True)
+            return
+        except WeChatNotForeground as error:
+            if error.role!='B' or attempt==len(delays) or time.monotonic()+delays[attempt]>deadline:
+                raise
+            if not attempt:
+                print('B 微信暂不在前台，仅等待原单聊恢复，未点击发送。',flush=True)
+            time.sleep(delays[attempt])
+            live()
+
+
 def run_action(action, driver, folder, opts):
     from message_evidence import snapshot,verify_delivery
     from message_actions import compose,OPENED,PANEL_TARGETS
@@ -300,8 +327,7 @@ def run_action(action, driver, folder, opts):
         print(step,'Both chat headers and empty inputs verified',flush=True)
         return
 
-    require_clear(b)
-    b.chat()
+    ready_to_receive(b,live)
     demand(not roundtrip.value(b),'Draft on B')
     if action in ('source_reply','source_forward'):
         from message_actions import hold_source
@@ -336,8 +362,7 @@ def run_action(action, driver, folder, opts):
     show(step+' · '+label,'A sends once. B checks for a new incoming message.',A=['live'],B=['chat'])
     def claim():
         live()
-        require_clear(b)
-        b.chat()
+        ready_to_receive(b,live)
         require_clear(a)
         once(folder/f'{i}.attempt')
     def send_once(fn):

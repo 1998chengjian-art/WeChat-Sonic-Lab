@@ -2,6 +2,7 @@
 import io
 import itertools
 import subprocess
+import time
 from PIL import Image
 from lab import R
 from prepare_assets import CHART_COLORS, is_chart
@@ -40,13 +41,19 @@ def duration(crop):
         if len(data)==1:return True
     return False
 
+class _IncompleteTiles(RuntimeError):
+    """Only an unselected picker with too few loaded fixtures may be re-read."""
+
 def picker(phone,frame):
     anchors=phone.region(['最近项目','所有照片','预览','原图','发送','发送(1)','发送（1）'],(0,.1,1,.9))
     words={s for s,x,y in anchors}
     demand({'预览','原图','发送'}<=words and words & {'最近项目','所有照片'} and
            not words & {'发送(1)','发送（1）'},'相册未打开或已有勾选，不发送。')
     tiles_found=tiles(frame,phone.w,phone.h)
-    demand(len(tiles_found)==2,'需同时看到唯一的测试色卡和测试视频，不能选取私人照片。')
+    count=len(tiles_found)
+    if count<2:
+        raise _IncompleteTiles(f'相册仅识别到 {count}/2 张测试素材，未点击。')
+    demand(count==2,f'识别到 {count} 张测试素材，目标不唯一，未点击。')
     selected={}
     for pos,crop in tiles_found:
         key='video' if duration(crop) else 'photo'
@@ -57,12 +64,26 @@ def picker(phone,frame):
 def open_preview(ui,action):
     p=ui.p
     demand(p.role=='A' and action in ('photo','video'),'只能从 A 机选择测试素材。')
-    demand(len(p.region([p.peer],(.12,.04,.76,.10)))==1,'相册上方不是本轮单聊，停止。')
-    first=picker(p,ui.shot())
+    def check_peer():
+        demand(len(p.region([p.peer],(.12,.04,.76,.10)))==1,'相册上方不是本轮单聊，停止。')
+    # Thumbnails can load after the controls. Retry reads only until the
+    # first complete pair, never a changed pair, a tap, or an outgoing send.
+    for attempt in range(3):
+        check_peer()
+        try:
+            first=picker(p,ui.shot())
+            break
+        except _IncompleteTiles as exc:
+            if attempt==2:
+                raise
+            print(exc,'只重新读取相册。',flush=True)
+            time.sleep(.35)
+    check_peer()
     again=picker(p,ui.shot())
     demand(again==first,'相册顺序变化。')
     frame=ui.shot()
-    demand({r for r,c in tiles(frame,p.w,p.h)}==set(first.values()),'预览素材位置已变化。')
+    positions=[r for r,c in tiles(frame,p.w,p.h)]
+    demand(len(positions)==2 and set(positions)==set(first.values()),'预览素材位置已变化。')
     x,y,side=first[action]
     p.guard()
     p.req('/wda/tap',{'x':int(x+.5*side),'y':int(y+.42*side)})

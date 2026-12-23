@@ -70,7 +70,7 @@ class Suite(TestCase):
         with self.assertRaises(RuntimeError):ms.approved_card(dict(opts,card_title='Other'),'TestB')
         with self.assertRaises(RuntimeError):ms.check_config(dict(opts,card_title='支付/危险'))
 
-    def exercise(self,failed=None):
+    def exercise(self,failed=None,camera_focus=None):
         d=self.dir
         driver=SimpleNamespace(sid='session-ab',front=Mock(),cmd=Mock(),library={},host='http://127.0.0.1:1234')
         devices={r:Mock(role=r) for r in 'AB'}
@@ -82,7 +82,10 @@ class Suite(TestCase):
             self.assertEqual(p,devices['A'])
             self.assertEqual(cfg['source_text'],roundtrip.text())
             self.assertNotEqual(cfg['reply_text'],cfg['source_text'])
+            if action=='camera' and camera_focus is not None:
+                devices['B'].chat.side_effect=camera_focus
             claim(lambda:deliver(action))
+            devices['B'].chat.side_effect=None
         def text(pair,precommit):
             precommit()
             deliver('text')
@@ -120,6 +123,20 @@ class Suite(TestCase):
     def test_twelve_once(self):
         self.assertEqual(self.exercise(),list(ms.TYPES))
         self.assertEqual(len(list(self.dir.glob('*.attempt'))),12)
+
+    def test_camera_waits_without_replaying_after_foreground_change(self):
+        lost=ms.WeChatNotForeground('B')
+        sends=self.exercise(camera_focus=[lost,None,None])
+        self.assertEqual(sends,list(ms.TYPES))
+        self.assertEqual(sends.count('camera'),1)
+        self.assertTrue((self.dir/'4.attempt').is_file())
+        self.assertTrue((self.dir/'4.ok').is_file())
+
+    def test_camera_aborts_before_commit_if_receiver_does_not_return(self):
+        sends=self.exercise('camera',camera_focus=ms.WeChatNotForeground('B'))
+        self.assertEqual(sends,list(ms.TYPES[:4]))
+        self.assertFalse((self.dir/'4.attempt').exists())
+        self.assertFalse((self.dir/'4.ok').exists())
 
     def test_transport_never_replays_or_advances(self):
         self.assertEqual(self.exercise('photo'),list(ms.TYPES))

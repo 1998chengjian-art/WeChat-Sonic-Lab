@@ -24,3 +24,7 @@ report_id	suite_id	report_status	completed_cases	elapsed_seconds	passed_presence
 49	5	3	15	301	23	35
 50	5	3	15	1075	135	2
 51	5	1	15	1225	146	0
+52	2	3	12	349	42	23
+53	5	3	15	284	31	32
+54	5	3	15	397	58	23
+55	5	3	15	396	58	23

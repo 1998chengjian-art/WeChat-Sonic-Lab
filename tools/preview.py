@@ -5,6 +5,12 @@ import base64, json, re, subprocess as sp, sys, time, urllib.request, urllib.err
 from http.client import IncompleteRead, RemoteDisconnected
 import socket
 
+class WeChatNotForeground(RuntimeError):
+    """Distinguish a foreground transition from a lock, wrong chat or alert."""
+    def __init__(self,role):
+        self.role=role
+        super().__init__(role+' put WeChat in front')
+
 class DriverUnavailable(RuntimeError):
     """Loss of a WDA response. The caller must not replay a device action."""
     def __init__(self, message='driver unavailable', *, transient=False):
@@ -122,7 +128,8 @@ class Phone:
         return self.request(self.prefix+path,payload)
     def guard(self):
         demand(not self.request('/wda/locked'),self.role+' unlock first')
-        demand(self.request('/wda/activeAppInfo')['bundleId']=='com.tencent.xin',self.role+' put WeChat in front')
+        if self.request('/wda/activeAppInfo')['bundleId']!='com.tencent.xin':
+            raise WeChatNotForeground(self.role)
     def find(self,pred):
         return self.req('/elements',dict(using='predicate string',value=pred))
     def receipt_elements(self,pred):
