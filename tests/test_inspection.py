@@ -9,6 +9,61 @@ import paired_check as pc
 from registered import observed,registrations
 import gzip
 
+class ExpiredStartup(unittest.TestCase):
+    def setUp(self):
+        tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root=Path(tmp.name)
+        self.current=root/'agent/logs/sonic-agent.log'
+        self.stdout=root/'logs/agent.log'
+        for path in (self.current,self.stdout):
+            path.parent.mkdir(parents=True)
+        self.start='2026-12-20 09:00:00.001 INFO 1234 --- Starting AgentApplication\n'
+        self.a='2026-12-20 09:00:01.100 INFO 1234 --- iOS devices: 1111-2222 ONLINE!\n'
+        self.b='2026-12-23 09:00:01.200 INFO 1234 --- iOS devices: 3333 ONLINE!\n'
+        self.off='2026-12-24 09:00:01.300 INFO 1234 --- iOS devices: 3333 OFFLINE!\n'
+        self.stdout.write_text(self.start+self.a+self.b)
+        self.current.write_text(self.b.replace(' 09:', 'T09:').replace(' INFO','+08:00 INFO'))
+
+    def confirmed(self):
+        return registrations(self.current,'1234',['11112222','3333'])
+
+    def test_exact_same_process_tail_recovers_expired_start(self):
+        self.assertTrue(self.confirmed())
+        self.assertFalse(registrations(self.current,'1234',['4444']))
+        self.assertFalse(registrations(self.current,'234',['3333']))
+        with gzip.open(str(self.current)+'.2026-12-23.0.gz','wt') as archive:
+            archive.write(self.current.read_text())
+        self.current.write_text(self.off)
+        self.assertFalse(self.confirmed())  # stdout lagging an OFFLINE
+        self.stdout.write_text(self.start+self.a+self.b+self.off)
+        self.assertFalse(self.confirmed())
+        self.assertTrue(registrations(self.current,'1234',['11112222']))
+
+    def test_primary_start_and_disconnect_always_take_precedence(self):
+        for lines in (self.start+self.b,self.start+self.a+self.b+self.off):
+            self.current.write_text(lines)
+            with patch('registered._stdout_registration',side_effect=AssertionError):
+                self.assertFalse(self.confirmed())
+
+    def test_missing_start_restart_or_divergent_tail_fails_closed(self):
+        for lines in (self.a+self.b,self.start+self.a+self.start+self.b,
+                      self.start+self.a+self.b+self.start.replace('1234','4567'),
+                      self.start+self.a+self.b+self.off,
+                      self.start+self.a+self.b.replace('.200','.201')):
+            self.stdout.write_text(lines)
+            self.assertFalse(self.confirmed())
+        self.stdout.unlink()
+        self.assertFalse(self.confirmed())
+        target=self.stdout.with_suffix('.copy')
+        target.write_text(self.start+self.a+self.b)
+        self.stdout.symlink_to(target)
+        self.assertFalse(self.confirmed())
+
+    def test_no_primary_evidence(self):
+        self.current.write_text('')
+        self.assertFalse(self.confirmed())
+
 class Checks(unittest.TestCase):
     def test_midnight_and_later_disconnect(self):
         with tempfile.TemporaryDirectory() as root:

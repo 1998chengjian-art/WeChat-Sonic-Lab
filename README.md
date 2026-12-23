@@ -10,7 +10,7 @@ This is a WeChat adaptation of a BOTIM assignment. The signed iOS tests use pers
 
 ### Verified on the devices
 
-Settings suite 01 passed nine cases in each of reports #27, #28 and #29. The combined demonstration passed all 15 cases in [report #51](docs/report-51.md), including two-device receipts for the twelve message types, auto-answer for two calls and a final read-only check. **Standalone message suite 02 still needs three consecutive successful runs.** Raw phone recordings are kept out of this public repository.
+Settings suite 01 passed nine cases in each of reports #27, #28 and #29. The combined demonstration passed all 15 cases in [report #51](docs/report-51.md), including two-device receipts for the twelve message types, auto-answer for two calls and a final read-only check. [Independent message reports #56, #57 and #58](docs/standalone-02.md) each passed 12/12 with verified receipts on both devices and a return to the Me tab. Raw phone recordings are kept out of this public repository.
 
 ## Quick start on macOS · 本机部署
 
@@ -39,7 +39,7 @@ After first setup, use `python3 tools/lab.py server` to start the server again, 
 | 04 | M01, M04, L01 and L02 | A and B | Test text, photo, voice call and video call |
 | 05 | Twelve message cases, L01, L02, then P01 | A and B | Real sends and calls |
 
-The export defines 24 unique cases across five suite plans. Suite 05 reuses 15 cases. The demonstration profile on the original Mac kept only 05 visible. A new lab can import the full catalog. There is no payment workflow. Run 01 and 02 separately for the assignment. [The review guide](docs/REVIEW.md) separates completed runs from pending checks.
+The export defines 24 unique cases across five suite plans. Suite 05 reuses 15 cases. The demonstration profile used for the three standalone passes has 02 and 05 available. A new lab can import the full catalog. There is no payment workflow. Run 01 and 02 separately for the assignment. [The review guide](docs/REVIEW.md) separates completed runs from pending checks.
 
 Use [the Mac guide](docs/部署到新Mac.md) for the exact sequence from checkout through device setup. The server can be reviewed without a phone. The physical tests require Xcode, a locally signed WebDriverAgent, owner-approved iOS permissions, the Chinese WeChat UI and users who have agreed to the specific test content. Install WeChat from the App Store and sign in on the devices yourself. Save the approved recipient in Contacts and configure unique, exact local aliases on both phones. The local guard checks prerequisites before the browser dispatches a run. The case installer writes to project 1 on a dedicated new instance. Never point it at another project.
 

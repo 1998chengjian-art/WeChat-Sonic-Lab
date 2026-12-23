@@ -3,6 +3,8 @@ from lab import R
 from wda_session import bound
 import gzip, re, subprocess, time, sys
 
+DEVICE=re.compile(r'iOS devices: ([a-f0-9-]+) (ONLINE|OFFLINE)!',re.I)
+
 def observed(lines, pid, expected):
     known=set()
     for line in lines:
@@ -10,12 +12,44 @@ def observed(lines, pid, expected):
             continue
         if 'Starting AgentApplication' in line:
             known.clear()
-        m=re.search(r'iOS devices: ([a-f0-9-]+) (ONLINE|OFFLINE)!',line,re.I)
+        m=DEVICE.search(line)
         if not m:continue
         udid=m[1].lower().replace('-','')
         if m[2].upper()=='ONLINE':known.add(udid)
         else:known.discard(udid)
     return bool(expected) and set(expected)<=known
+
+def _stdout_registration(path, pid, expected, retained):
+    """Only lab.start's append-only stdout can recover an expired startup."""
+    if path.parts[-3:]!=('agent','logs','sonic-agent.log') or not retained:
+        return False
+    log=path.parents[2]/'logs/agent.log'
+    if log.is_symlink() or not log.is_file():
+        return False
+    marker=' '+str(pid)+' --- '
+    current=False
+    events=[]
+    try:
+        with log.open('rt',errors='ignore') as source:
+            for line in source:
+                if 'Starting AgentApplication' in line and ' --- ' in line:
+                    current=marker in line
+                    events.clear()
+                elif current and marker in line and DEVICE.search(line):
+                    events.append(line)
+    except OSError:
+        return False
+    # Both appenders must agree on every retained discovery event, including
+    # disconnects. Their local timestamps differ only in separator and zone.
+    def key(line):
+        when=re.match(r'(\d{4}-\d\d-\d\d)[T ](\d\d:\d\d:\d\d\.\d{3})',line)
+        event=DEVICE.search(line)
+        if when and event:
+            return when.groups(),event[1].lower().replace('-',''),event[2].upper()
+    tail=[key(line) for line in retained]
+    return (current and None not in tail and len(events)>=len(tail)
+            and [key(line) for line in events[-len(tail):]]==tail
+            and observed(events,pid,expected))
 
 def registrations(path,pid,expected):
     """Follow this process back to its startup, including midnight log rotation."""
@@ -34,7 +68,7 @@ def registrations(path,pid,expected):
         events[:0]=recent
         if any('Starting AgentApplication' in line for line in recent):
             return observed(events,pid,expected)
-    return False
+    return _stdout_registration(path,pid,expected,events)
 
 def registered(roles):
     data=subprocess.run(['/usr/sbin/lsof','-nP','-t','-iTCP:19845','-sTCP:LISTEN'],

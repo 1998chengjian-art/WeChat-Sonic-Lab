@@ -30,4 +30,4 @@ The USB preview also gained independent recovery per feed after this recording. 
 
 ## How to interpret this report
 
-The 12 message cases here ran inside **05**. Independent suite **02** still requires three consecutive successful reports of its own. The [report index](native-results.tsv) preserves unsuccessful runs. The [review guide](REVIEW.md) describes the other suites.
+The 12 message cases here ran inside **05**. Independent suite **02** later passed [three consecutive runs of its own](standalone-02.md). The [report index](native-results.tsv) preserves unsuccessful runs. The [review guide](REVIEW.md) describes the other suites.

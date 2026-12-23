@@ -13,7 +13,7 @@ This exercise uses WeChat on two real iPhones with prior approval for the substi
 | Scope | What the implementation checks | Last captured evidence |
 | --- | --- | --- |
 | 01 · Settings | Nine checks of visible content across Settings and its first-level pages. The normal exit returns to Me. | Reports #27, #28 and #29 each passed 9/9 consecutively. Report #38 also passed. |
-| 02 · Messages | Twelve distinct message types to one named peer. Sender and receiver are checked separately. | Run #52 stopped before the camera send when the receiver left the foreground. The first four cases passed. Three consecutive standalone successes are still pending. |
+| 02 · Messages | Twelve distinct message types to one named peer. Sender and receiver are checked separately. | [Reports #56, #57 and #58](standalone-02.md) each passed 12/12, with 36 paired receipts and three successful cleanups. Earlier run #52 stopped before the camera send when the receiver left the foreground. |
 | 03 · Pair check | Read-only inspection of the bound conversations. | Standalone report #41 passed. |
 | 04 · Calls | Text, photo and two calls. | The voice and video cases passed in 05. No standalone 04 pass is claimed. |
 | 05 · Combined demo | 12 message cases, two calls, then a read-only check on both devices. | [Report #51](report-51.md) passed 15/15 with 146 successful presence checks and zero step errors. Subsequent runs #53–55 failed. See the investigation below. |
@@ -28,7 +28,7 @@ In #54, the file browser failed a directory or selection check. Navigation now r
 
 In #55, the first six cases passed. M08 stopped before sending. The screenshot showed a single 53-byte test document. Replaying it through Vision produced `wX-lab`, which the case-sensitive filter excluded. [The file picker](../tools/phone_document.py) now accepts capitalization variants of the two-letter prefix only in the fixture folder. The name and byte count must appear together in the same tile. WeChat still has to show exactly one selected file named `wx-lab.txt` with the expected size.
 
-The original filter failed on replay. The revised filter found the same target on five replays and three live reads. A subsequent iPhone preview opened the fixture, verified the selection and send control, removed the selection and returned to the chat without sending. This preview did not test delivery or change the failed report.
+The original filter failed on replay. The revised filter found the same target on five replays and three live reads. A subsequent iPhone preview opened the fixture, verified the selection and send control, removed the selection and returned to the chat without sending. M08 later completed real delivery in each of the three standalone runs. The original combined reports retain their failed status.
 
 ## Reproduce or investigate
 
